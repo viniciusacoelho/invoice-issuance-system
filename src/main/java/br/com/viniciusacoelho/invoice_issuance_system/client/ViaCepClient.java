@@ -1,4 +1,4 @@
-package br.com.viniciusacoelho.invoice_issuance_system.service;
+package br.com.viniciusacoelho.invoice_issuance_system.client;
 
 import br.com.viniciusacoelho.invoice_issuance_system.model.Address;
 
@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 @FeignClient(name = "viacep", url = "https://viacep.com.br/ws")
-public interface ViaCepService {
+public interface ViaCepClient {
 
     @GetMapping("/{cep}/json/")
     Address findByCep(@PathVariable("cep") String cep);

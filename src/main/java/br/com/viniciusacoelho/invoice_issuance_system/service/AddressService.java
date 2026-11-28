@@ -1,5 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
+import br.com.viniciusacoelho.invoice_issuance_system.client.ViaCepClient;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Address;
 import br.com.viniciusacoelho.invoice_issuance_system.repository.AddressRepository;
@@ -15,10 +16,10 @@ public class AddressService {
     private AddressRepository addressRepository;
 
     @Autowired
-    private ViaCepService viaCepService;
+    private ViaCepClient viaCepClient;
 
     private Address create(String cep) {
-        Address address = viaCepService.findByCep(cep);
+        Address address = viaCepClient.findByCep(cep);
         hasAddress(address);
         return addressRepository.save(address);
     }
