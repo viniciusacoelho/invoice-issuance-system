@@ -1,6 +1,12 @@
-package br.com.viniciusacoelho.invoice_issuance_system.exception;
+package br.com.viniciusacoelho.invoice_issuance_system.exception.handler;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.ErrorResponseDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.exception.AlreadyExistsException;
+import br.com.viniciusacoelho.invoice_issuance_system.exception.BadRequestException;
+import br.com.viniciusacoelho.invoice_issuance_system.exception.InvalidCredentialsException;
+import br.com.viniciusacoelho.invoice_issuance_system.exception.InvoiceCannotBeIssuedException;
+import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
+import br.com.viniciusacoelho.invoice_issuance_system.exception.OperationAlreadyInProgressException;
 
 import feign.FeignException;
 
@@ -35,7 +41,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(AlreadyExistsException.class)
     public ResponseEntity<Object> handleAlreadyExistsException(AlreadyExistsException e, WebRequest request) {
-        return handle(e, HttpStatus.BAD_REQUEST, request);
+        return handle(e, HttpStatus.CONFLICT, request);
     }
 
     @ExceptionHandler(InvalidCredentialsException.class)
@@ -44,7 +50,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(InvoiceCannotBeIssuedException.class)
-    public ResponseEntity<Object> handleInvalidCredentialsException(InvoiceCannotBeIssuedException e, WebRequest request) {
+    public ResponseEntity<Object> handleInvoiceCannotBeIssuedException(InvoiceCannotBeIssuedException e, WebRequest request) {
         return handle(e, HttpStatus.BAD_REQUEST, request);
     }
 
