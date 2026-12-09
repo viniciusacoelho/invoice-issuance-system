@@ -4,13 +4,13 @@ import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerReques
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerUpdateRequestDTO;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.AlreadyExistsException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
+import br.com.viniciusacoelho.invoice_issuance_system.mapper.CustomerMapper;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Customer;
 import br.com.viniciusacoelho.invoice_issuance_system.repository.CustomerRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -20,20 +20,16 @@ public class CustomerService {
     private CustomerRepository customerRepository;
 
     @Autowired
+    private CustomerMapper customerMapper;
+
+    @Autowired
     private AddressService addressService;
 
     public Customer create(CustomerRequestDTO customerRequestDTO) {
         existsByEmail(customerRequestDTO.email());
         existsByCpf(customerRequestDTO.cpf());
         existsByCnpj(customerRequestDTO.cnpj());
-        Customer customer = Customer.builder()
-                .name(customerRequestDTO.name())
-                .email(customerRequestDTO.email())
-                .phone(customerRequestDTO.phone())
-                .cpf(customerRequestDTO.cpf())
-                .cnpj(customerRequestDTO.cnpj())
-                .createdAt(LocalDateTime.now())
-                .build();
+        Customer customer = customerMapper.fromCustomerRequestDTOtoEntity(customerRequestDTO);
         customer.setAddress(addressService.findByCep(customerRequestDTO.cep()));
         return customerRepository.save(customer);
     }
@@ -54,12 +50,8 @@ public class CustomerService {
         if (!customer.getCnpj().equals(customerUpdateRequestDTO.cnpj())) {
             existsByCnpj(customerUpdateRequestDTO.cnpj());
         }
-        customer.setName(customerUpdateRequestDTO.name());
-        customer.setEmail(customerUpdateRequestDTO.email());
-        customer.setPhone(customerUpdateRequestDTO.phone());
-        customer.setCpf(customerUpdateRequestDTO.cpf());
-        customer.setCnpj(customerUpdateRequestDTO.cnpj());
-        customer.setAddress(addressService.findByCep(customerUpdateRequestDTO.cep()));
+        Customer customerUpdated = customerMapper.fromCustomerUpdateRequestDTOtoEntity(customerUpdateRequestDTO, customer);
+        customerUpdated.setAddress(addressService.findByCep(customerUpdateRequestDTO.cep()));
         return customerRepository.save(customer);
     }
 
