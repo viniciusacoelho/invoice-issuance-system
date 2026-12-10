@@ -4,6 +4,7 @@ import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductRequest
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductUpdateRequestDTO;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.BadRequestException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
+import br.com.viniciusacoelho.invoice_issuance_system.mapper.ProductMapper;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Product;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Category;
 import br.com.viniciusacoelho.invoice_issuance_system.repository.ProductRepository;
@@ -12,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -21,16 +21,12 @@ public class ProductService {
     @Autowired
     private ProductRepository productRepository;
 
+    @Autowired
+    private ProductMapper productMapper;
+
     public Product create(ProductRequestDTO productRequestDTO) {
-        Product product = Product.builder()
-                .code(createCode())
-                .name(productRequestDTO.name())
-                .description(productRequestDTO.description())
-                .price(productRequestDTO.price())
-                .stock(productRequestDTO.stock())
-                .category(productRequestDTO.category())
-                .createdAt(LocalDateTime.now())
-                .build();
+        Product product = productMapper.fromProductRequestDtoToEntity(productRequestDTO);
+        product.setCode(createCode());
         return productRepository.save(product);
     }
 
@@ -42,12 +38,8 @@ public class ProductService {
     // TODO: Check why it is saving with null values.
     public Product update(Long id, ProductUpdateRequestDTO productUpdateRequestDTO) {
         Product product = findById(id);
-        product.setName(productUpdateRequestDTO.name());
-        product.setDescription(productUpdateRequestDTO.description());
-        product.setPrice(productUpdateRequestDTO.price());
-        product.setStock(productUpdateRequestDTO.stock());
-        product.setCategory(productUpdateRequestDTO.category());
-        return productRepository.save(product);
+        Product productUpdated = productMapper.fromProductUpdateRequestDtoToEntity(productUpdateRequestDTO, product);
+        return productRepository.save(productUpdated);
     }
 
     public Product delete(Long id) {
