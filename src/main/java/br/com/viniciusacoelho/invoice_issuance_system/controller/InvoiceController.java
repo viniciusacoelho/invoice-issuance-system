@@ -33,7 +33,8 @@ public class InvoiceController {
     @PostMapping
     public ResponseEntity<Invoice> create(@Valid @RequestBody InvoiceRequestDto invoiceRequestDto, @RequestHeader("Idempotency-Key") String idempotencyKey) {
         Invoice invoice = invoiceService.create(invoiceRequestDto, idempotencyKey);
-        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
+        URI uri = ServletUriComponentsBuilder
+                .fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(invoice.getId())
                 .toUri();
@@ -61,7 +62,7 @@ public class InvoiceController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Invoice> delete(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
         invoiceService.delete(id);
         return ResponseEntity.noContent().build();
     }

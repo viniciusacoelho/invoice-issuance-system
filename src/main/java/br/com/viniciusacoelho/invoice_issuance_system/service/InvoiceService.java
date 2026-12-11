@@ -81,10 +81,9 @@ public class InvoiceService {
         return invoiceRepository.save(invoice);
     }
 
-    public Invoice delete(Long id) {
+    public void delete(Long id) {
         hasInvoice(id);
         invoiceRepository.deleteById(id);
-        return null; //  TODO: Return another thing
     }
 
     public InvoiceResponseDto issue(Long id) {

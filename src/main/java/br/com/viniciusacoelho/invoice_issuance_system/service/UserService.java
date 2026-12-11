@@ -51,10 +51,9 @@ public class UserService {
         return userRepository.save(userUpdated);
     }
 
-    public User delete(Long id) {
+    public void delete(Long id) {
         hasUser(id);
         userRepository.deleteById(id);
-        return null;
     }
 
     private User findById(Long id) {

@@ -41,10 +41,9 @@ public class ProductService {
         return productRepository.save(productUpdated);
     }
 
-    public Product delete(Long id) {
+    public void delete(Long id) {
         hasProductById(id);
         productRepository.deleteById(id);
-        return null;
     }
 
     public List<Product> findByName(String name) {

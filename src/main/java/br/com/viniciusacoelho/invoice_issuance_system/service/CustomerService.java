@@ -55,10 +55,9 @@ public class CustomerService {
         return customerRepository.save(customer);
     }
 
-    public Customer delete(Long id) {
+    public void delete(Long id) {
         hasCustomer(id);
         customerRepository.deleteById(id);
-        return null;
     }
 
     private Customer findById(Long id) {

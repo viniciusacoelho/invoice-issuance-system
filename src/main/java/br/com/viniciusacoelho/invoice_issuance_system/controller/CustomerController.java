@@ -30,7 +30,8 @@ public class CustomerController {
     @PostMapping
     public ResponseEntity<Customer> create(@RequestBody CustomerRequestDto customerRequestDto) {
         Customer customer = customerService.create(customerRequestDto);
-        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
+        URI uri = ServletUriComponentsBuilder
+                .fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(customer.getId())
                 .toUri();
@@ -48,7 +49,7 @@ public class CustomerController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Customer> delete(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
         customerService.delete(id);
         return ResponseEntity.noContent().build();
     }
