@@ -2,6 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.service;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDTO;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceItemResponseDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.mapper.InvoiceItemMapper;
 import br.com.viniciusacoelho.invoice_issuance_system.model.InvoiceItem;
 import br.com.viniciusacoelho.invoice_issuance_system.repository.InvoiceItemRepository;
 
@@ -9,7 +10,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,21 +20,17 @@ public class InvoiceItemService {
     private InvoiceItemRepository invoiceItemRepository;
 
     @Autowired
+    private InvoiceItemMapper invoiceItemMapper;
+
+    @Autowired
     private ProductService productService;
 
     @Transactional
     public List<InvoiceItem> create(Long invoiceId, InvoiceRequestDTO invoiceRequestDTO) {
         List<InvoiceItem> invoiceItems = new ArrayList<>();
         for (int i = 0; i < invoiceRequestDTO.invoiceItemsDTO().size(); i++) {
-            Long productId = invoiceRequestDTO.invoiceItemsDTO().get(i).productId();
-            int productQuantity = invoiceRequestDTO.invoiceItemsDTO().get(i).productQuantity();
-            InvoiceItem invoiceItem = InvoiceItem.builder()
-                    .invoiceId(invoiceId)
-                    .productId(productId)
-                    .productQuantity(productQuantity)
-                    .createdAt(LocalDateTime.now())
-                    .build();
-            add(productId, productQuantity, invoiceItems, invoiceItem);
+            InvoiceItem invoiceItem = invoiceItemMapper.fromInvoiceRequestDtoToEntity(invoiceRequestDTO.invoiceItemsDTO().get(i), invoiceId);
+            add(invoiceItem.getProductId(), invoiceItem.getProductQuantity(), invoiceItems, invoiceItem);
         }
         return invoiceItemRepository.saveAll(invoiceItems);
     }
