@@ -2,6 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.service;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDTO;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceResponseDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.mapper.InvoiceMapper;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.InvoiceStatus;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.InvoiceCannotBeIssuedException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
@@ -34,6 +35,9 @@ public class InvoiceService {
     private InvoiceRepository invoiceRepository;
 
     @Autowired
+    private InvoiceMapper invoiceMapper;
+
+    @Autowired
     private InvoiceItemService invoiceItemService;
 
     @Autowired
@@ -53,14 +57,8 @@ public class InvoiceService {
             }
         }
         IdempotencyKey keyReserved = idempotencyKeyService.reserve(idempotencyKey);
-        Invoice invoice = Invoice.builder()
-                .sequentialNumber(calculateSequentialNumber())
-                .status(InvoiceStatus.OPEN)
-                .customerId(invoiceRequestDTO.customerId())
-                .totalPrice(BigDecimal.ZERO)
-                .userId(invoiceRequestDTO.userId())
-                .createdAt(LocalDateTime.now())
-                .build();
+        Invoice invoice = invoiceMapper.fromInvoiceRequestDtoToEntity(invoiceRequestDTO);
+        invoice.setSequentialNumber(calculateSequentialNumber());
         invoice.setInvoiceItems(invoiceItemService.create(invoice.getSequentialNumber(), invoiceRequestDTO));
         sumTotalProductQuantity(invoice, invoice.getInvoiceItems());
         sumTotalPrice(invoice, invoice.getInvoiceItems());
