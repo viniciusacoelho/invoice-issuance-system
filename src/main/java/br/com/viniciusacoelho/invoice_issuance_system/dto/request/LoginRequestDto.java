@@ -2,7 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.dto.request;
 
 import jakarta.validation.constraints.NotNull;
 
-public record LoginRequestDTO(
+public record LoginRequestDto(
 
         @NotNull(message = "O usuário é obrigatório.")
         String username,

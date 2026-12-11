@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceResponseDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.mapper.InvoiceMapper;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.InvoiceStatus;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.InvoiceCannotBeIssuedException;
@@ -47,7 +47,7 @@ public class InvoiceService {
     private IdempotencyKeyService idempotencyKeyService;
 
     @Transactional
-    public Invoice create(InvoiceRequestDTO invoiceRequestDTO, String idempotencyKey) {
+    public Invoice create(InvoiceRequestDto invoiceRequestDto, String idempotencyKey) {
         Optional<IdempotencyKey> key = idempotencyKeyService.findById(idempotencyKey);
         if (key.isPresent()) {
             if (IdempotencyKeyService.isStatusProcessing(key.get().getStatus())) {
@@ -57,9 +57,9 @@ public class InvoiceService {
             }
         }
         IdempotencyKey keyReserved = idempotencyKeyService.reserve(idempotencyKey);
-        Invoice invoice = invoiceMapper.fromInvoiceRequestDtoToEntity(invoiceRequestDTO);
+        Invoice invoice = invoiceMapper.fromInvoiceRequestDtoToEntity(invoiceRequestDto);
         invoice.setSequentialNumber(calculateSequentialNumber());
-        invoice.setInvoiceItems(invoiceItemService.create(invoice.getSequentialNumber(), invoiceRequestDTO));
+        invoice.setInvoiceItems(invoiceItemService.create(invoice.getSequentialNumber(), invoiceRequestDto));
         sumTotalProductQuantity(invoice, invoice.getInvoiceItems());
         sumTotalPrice(invoice, invoice.getInvoiceItems());
         Invoice newInvoice = invoiceRepository.save(invoice);
@@ -67,11 +67,11 @@ public class InvoiceService {
         return newInvoice;
     }
 
-    public List<InvoiceResponseDTO> read() {
+    public List<InvoiceResponseDto> read() {
         hasInvoices();
-        List<InvoiceResponseDTO> invoices = new ArrayList<>();
-        for (InvoiceResponseDTO invoice : invoiceRepository.findAllInvoices()) {
-            invoice.setInvoiceItems(invoiceItemService.findAllByInvoiceId(invoice.getId()));
+        List<InvoiceResponseDto> invoices = new ArrayList<>();
+        for (InvoiceResponseDto invoice : invoiceRepository.findAllInvoices()) {
+            invoice.setInvoiceItemsResponseDto(invoiceItemService.findAllByInvoiceId(invoice.getId()));
             invoices.add(invoice);
         }
         return invoices;
@@ -87,7 +87,7 @@ public class InvoiceService {
         return null; //  TODO: Return another thing
     }
 
-    public InvoiceResponseDTO issue(Long id) {
+    public InvoiceResponseDto issue(Long id) {
 //    public InvoiceResponseDTO issue(Long invoiceId, Long userId) {
         Invoice invoice = findById(id);
         if (isStatusOpen(invoice.getStatus())) {
@@ -105,7 +105,7 @@ public class InvoiceService {
     }
 
     public void createTxt(Long id) throws IOException {
-        InvoiceResponseDTO invoice = readById(id);
+        InvoiceResponseDto invoice = readById(id);
         File file = new File("issues\\invoice-" + invoice.getId() + ".txt");
         BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file.getPath()));
         bufferedWriter.write("-------------------------------------------------------------\n                         NOTA FISCAL\n-------------------------------------------------------------\n\n");
@@ -116,11 +116,11 @@ public class InvoiceService {
         bufferedWriter.write("Emitido:   " + TimeUtil.formatDateTime(invoice.getIssuedAt()) + '\n');
         bufferedWriter.write("Criado em: " + TimeUtil.formatDateTime(invoice.getCreatedAt()) + "\n\n");
         bufferedWriter.write("-------------------------------------------------------------\nProdutos:\n-------------------------------------------------------------\nID     Produto                      Qtd.          Preço unit.\n");
-        for (int i = 0; i < invoice.getInvoiceItems().size(); i++) {
-            bufferedWriter.write(invoice.getInvoiceItems().get(i).id().toString());
-            bufferedWriter.write(" - " + invoice.getInvoiceItems().get(i).name());
-            bufferedWriter.write("               " + invoice.getInvoiceItems().get(i).quantity() + 'x');
-            bufferedWriter.write("   R$ " + invoice.getInvoiceItems().get(i).price().toString().replace('.', ',') + '\n');
+        for (int i = 0; i < invoice.getInvoiceItemsResponseDto().size(); i++) {
+            bufferedWriter.write(invoice.getInvoiceItemsResponseDto().get(i).id().toString());
+            bufferedWriter.write(" - " + invoice.getInvoiceItemsResponseDto().get(i).name());
+            bufferedWriter.write("               " + invoice.getInvoiceItemsResponseDto().get(i).quantity() + 'x');
+            bufferedWriter.write("   R$ " + invoice.getInvoiceItemsResponseDto().get(i).price().toString().replace('.', ',') + '\n');
         }
         bufferedWriter.write("\n-------------------------------------------------------------\n");
         bufferedWriter.write("Total de itens: " + invoice.getTotalQuantity() + 'x');
@@ -129,20 +129,20 @@ public class InvoiceService {
         bufferedWriter.close();
     }
 
-    public Invoice addProduct(Long invoiceId, InvoiceRequestDTO invoiceRequestDTO) {
+    public Invoice addProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
         Invoice invoice = findById(invoiceId);
-        List<InvoiceItem> invoiceItems = invoiceItemService.create(invoiceId, invoiceRequestDTO);
+        List<InvoiceItem> invoiceItems = invoiceItemService.create(invoiceId, invoiceRequestDto);
         sumTotalProductQuantity(invoice, invoiceItems);
         sumTotalPrice(invoice, invoiceItems);
         invoice.getInvoiceItems().addAll(invoiceItems);
         return update(invoice);
     }
 
-    public Invoice removeProduct(Long invoiceId, InvoiceRequestDTO invoiceRequestDTO) {
+    public Invoice removeProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
         Invoice invoice = findById(invoiceId);
         for (int i = 0; i < invoice.getInvoiceItems().size(); i++) {
-            Long productId = invoiceRequestDTO.invoiceItemsDTO().get(i).productId();
-            int productQuantity = invoiceRequestDTO.invoiceItemsDTO().get(i).productQuantity();
+            Long productId = invoiceRequestDto.invoiceItemsRequestDto().get(i).productId();
+            int productQuantity = invoiceRequestDto.invoiceItemsRequestDto().get(i).productQuantity();
             if (productId.equals(invoice.getInvoiceItems().get(i).getProductId())) {
                 subtractTotalProductQuantity(invoice, productQuantity);
                 subtractTotalPrice(invoice, productId, productQuantity);
@@ -152,9 +152,9 @@ public class InvoiceService {
         return update(invoice);
     }
 
-    private InvoiceResponseDTO readById(Long id) {
-        InvoiceResponseDTO invoice = invoiceRepository.findInvoiceById(id);
-        invoice.setInvoiceItems(invoiceItemService.findAllByInvoiceId(invoice.getId()));
+    private InvoiceResponseDto readById(Long id) {
+        InvoiceResponseDto invoice = invoiceRepository.findInvoiceById(id);
+        invoice.setInvoiceItemsResponseDto(invoiceItemService.findAllByInvoiceId(invoice.getId()));
         return invoice;
     }
 

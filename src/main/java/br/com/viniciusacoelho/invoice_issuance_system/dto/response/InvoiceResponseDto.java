@@ -8,10 +8,11 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
-public class InvoiceResponseDTO {
+public class InvoiceResponseDto {
 
     private Long id;
 
@@ -19,7 +20,7 @@ public class InvoiceResponseDTO {
 
     private String customerName;
 
-    private List<InvoiceItemResponseDTO> invoiceItems;
+    private List<InvoiceItemResponseDto> invoiceItemsResponseDto;
 
     private BigDecimal totalPrice;
 
@@ -33,10 +34,11 @@ public class InvoiceResponseDTO {
     @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     private LocalDateTime createdAt;
 
-    public InvoiceResponseDTO(Long id, InvoiceStatus status, String customerName, BigDecimal totalPrice, int totalQuantity, @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss") LocalDateTime issuedAt, @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss") LocalDateTime createdAt, String userName) {
+    public InvoiceResponseDto(Long id, InvoiceStatus status, String customerName, BigDecimal totalPrice, int totalQuantity, @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss") LocalDateTime issuedAt, @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss") LocalDateTime createdAt, String userName) {
         this.id = id;
         this.status = status;
         this.customerName = customerName;
+        this.invoiceItemsResponseDto = new ArrayList<>();
         this.totalPrice = totalPrice;
         this.totalQuantity = totalQuantity;
         this.issuedAt = issuedAt;

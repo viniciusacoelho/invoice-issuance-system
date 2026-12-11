@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.mapper;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerUpdateRequestDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerUpdateRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Customer;
 
 import org.springframework.stereotype.Component;
@@ -11,23 +11,23 @@ import java.time.LocalDateTime;
 @Component
 public class CustomerMapper {
 
-    public Customer fromCustomerRequestDTOtoEntity(CustomerRequestDTO customerRequestDTO) {
+    public Customer fromCustomerRequestDTOtoEntity(CustomerRequestDto customerRequestDto) {
         return Customer.builder()
-                .name(customerRequestDTO.name())
-                .email(customerRequestDTO.email())
-                .phone(customerRequestDTO.phone())
-                .cpf(customerRequestDTO.cpf())
-                .cnpj(customerRequestDTO.cnpj())
+                .name(customerRequestDto.name())
+                .email(customerRequestDto.email())
+                .phone(customerRequestDto.phone())
+                .cpf(customerRequestDto.cpf())
+                .cnpj(customerRequestDto.cnpj())
                 .createdAt(LocalDateTime.now())
                 .build();
     }
 
-    public Customer fromCustomerUpdateRequestDTOtoEntity(CustomerUpdateRequestDTO customerUpdateRequestDTO, Customer customer) {
-        customer.setName(customerUpdateRequestDTO.name());
-        customer.setEmail(customerUpdateRequestDTO.email());
-        customer.setPhone(customerUpdateRequestDTO.phone());
-        customer.setCpf(customerUpdateRequestDTO.cpf());
-        customer.setCnpj(customerUpdateRequestDTO.cnpj());
+    public Customer fromCustomerUpdateRequestDTOtoEntity(CustomerUpdateRequestDto customerUpdateRequestDto, Customer customer) {
+        customer.setName(customerUpdateRequestDto.name());
+        customer.setEmail(customerUpdateRequestDto.email());
+        customer.setPhone(customerUpdateRequestDto.phone());
+        customer.setCpf(customerUpdateRequestDto.cpf());
+        customer.setCnpj(customerUpdateRequestDto.cnpj());
         return customer;
     }
 

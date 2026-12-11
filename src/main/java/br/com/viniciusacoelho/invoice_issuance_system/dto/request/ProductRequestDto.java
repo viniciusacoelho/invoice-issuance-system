@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
-public record ProductRequestDTO(
+public record ProductRequestDto(
 
         @NotNull(message = "O nome é obrigatório.")
         @Size(min = 3, max = 50, message = "O nome deve ter entre {min} e {max} caracteres.")

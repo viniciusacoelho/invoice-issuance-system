@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.controller;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceResponseDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Invoice;
 import br.com.viniciusacoelho.invoice_issuance_system.service.InvoiceService;
 
@@ -31,8 +31,8 @@ public class InvoiceController {
     private InvoiceService invoiceService;
 
     @PostMapping
-    public ResponseEntity<Invoice> create(@Valid @RequestBody InvoiceRequestDTO invoiceRequestDTO, @RequestHeader("Idempotency-Key") String idempotencyKey) {
-        Invoice invoice = invoiceService.create(invoiceRequestDTO, idempotencyKey);
+    public ResponseEntity<Invoice> create(@Valid @RequestBody InvoiceRequestDto invoiceRequestDto, @RequestHeader("Idempotency-Key") String idempotencyKey) {
+        Invoice invoice = invoiceService.create(invoiceRequestDto, idempotencyKey);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(invoice.getId())
@@ -41,7 +41,7 @@ public class InvoiceController {
     }
 
     @GetMapping
-    public ResponseEntity<List<InvoiceResponseDTO>> read() {
+    public ResponseEntity<List<InvoiceResponseDto>> read() {
         return ResponseEntity.ok(invoiceService.read());
     }
 
@@ -51,13 +51,13 @@ public class InvoiceController {
 //    }
 
     @PutMapping("/{id}/add")
-    public ResponseEntity<Invoice> addProduct(@PathVariable("id") Long id, @Valid @RequestBody InvoiceRequestDTO invoiceRequestDTO) {
-        return ResponseEntity.ok(invoiceService.addProduct(id, invoiceRequestDTO));
+    public ResponseEntity<Invoice> addProduct(@PathVariable("id") Long id, @Valid @RequestBody InvoiceRequestDto invoiceRequestDto) {
+        return ResponseEntity.ok(invoiceService.addProduct(id, invoiceRequestDto));
     }
 
     @PutMapping("/{id}/remove")
-    public ResponseEntity<Invoice> removeProduct(@PathVariable("id") Long id, @Valid @RequestBody InvoiceRequestDTO invoiceRequestDTO) {
-        return ResponseEntity.ok(invoiceService.removeProduct(id, invoiceRequestDTO));
+    public ResponseEntity<Invoice> removeProduct(@PathVariable("id") Long id, @Valid @RequestBody InvoiceRequestDto invoiceRequestDto) {
+        return ResponseEntity.ok(invoiceService.removeProduct(id, invoiceRequestDto));
     }
 
     @DeleteMapping("/{id}")
@@ -67,7 +67,7 @@ public class InvoiceController {
     }
 
     @GetMapping("/{id}/issue")
-    public ResponseEntity<InvoiceResponseDTO> issue(@PathVariable("id") Long id) {
+    public ResponseEntity<InvoiceResponseDto> issue(@PathVariable("id") Long id) {
         return ResponseEntity.ok(invoiceService.issue(id));
     }
 

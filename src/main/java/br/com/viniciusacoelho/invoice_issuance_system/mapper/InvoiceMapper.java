@@ -1,6 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.mapper;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Invoice;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.InvoiceStatus;
 
@@ -12,12 +12,12 @@ import java.time.LocalDateTime;
 @Component
 public class InvoiceMapper {
 
-    public Invoice fromInvoiceRequestDtoToEntity(InvoiceRequestDTO invoiceRequestDTO) {
+    public Invoice fromInvoiceRequestDtoToEntity(InvoiceRequestDto invoiceRequestDto) {
         return Invoice.builder()
                 .status(InvoiceStatus.OPEN)
-                .customerId(invoiceRequestDTO.customerId())
+                .customerId(invoiceRequestDto.customerId())
                 .totalPrice(BigDecimal.ZERO)
-                .userId(invoiceRequestDTO.userId())
+                .userId(invoiceRequestDto.userId())
                 .createdAt(LocalDateTime.now())
                 .build();
     }

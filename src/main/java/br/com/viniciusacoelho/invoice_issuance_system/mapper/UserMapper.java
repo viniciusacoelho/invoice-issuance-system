@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.mapper;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserUpdateRequestDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserUpdateRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.User;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Role;
 
@@ -13,23 +13,23 @@ import java.util.List;
 @Component
 public class UserMapper {
 
-    public User fromUserRequestDtoToEntity(UserRequestDTO userRequestDTO) {
+    public User fromUserRequestDtoToEntity(UserRequestDto userRequestDto) {
         return User.builder()
-                .name(userRequestDTO.name())
-                .email(userRequestDTO.email().toLowerCase().trim())
-                .username(userRequestDTO.username().toLowerCase().trim())
-                .birthDate(userRequestDTO.birthDate())
+                .name(userRequestDto.name())
+                .email(userRequestDto.email().toLowerCase().trim())
+                .username(userRequestDto.username().toLowerCase().trim())
+                .birthDate(userRequestDto.birthDate())
                 .createdAt(LocalDateTime.now())
                 .roles(List.of(Role.USER))
 //                .roles(List.of(Role.ADMIN))
                 .build();
     }
 
-    public User fromUserUpdateRequestDtoToEntity(UserUpdateRequestDTO userUpdateRequestDTO, User user) {
-        user.setName(userUpdateRequestDTO.name());
-        user.setEmail(userUpdateRequestDTO.email());
-        user.setUsername(userUpdateRequestDTO.username());
-        user.setBirthDate(userUpdateRequestDTO.birthDate());
+    public User fromUserUpdateRequestDtoToEntity(UserUpdateRequestDto userUpdateRequestDto, User user) {
+        user.setName(userUpdateRequestDto.name());
+        user.setEmail(userUpdateRequestDto.email());
+        user.setUsername(userUpdateRequestDto.username());
+        user.setBirthDate(userUpdateRequestDto.birthDate());
         return user;
     }
 

@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductUpdateRequestDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductUpdateRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.BadRequestException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
 import br.com.viniciusacoelho.invoice_issuance_system.mapper.ProductMapper;
@@ -24,8 +24,8 @@ public class ProductService {
     @Autowired
     private ProductMapper productMapper;
 
-    public Product create(ProductRequestDTO productRequestDTO) {
-        Product product = productMapper.fromProductRequestDtoToEntity(productRequestDTO);
+    public Product create(ProductRequestDto productRequestDto) {
+        Product product = productMapper.fromProductRequestDtoToEntity(productRequestDto);
         product.setCode(createCode());
         return productRepository.save(product);
     }
@@ -35,10 +35,9 @@ public class ProductService {
         return productRepository.findAll();
     }
 
-    // TODO: Check why it is saving with null values.
-    public Product update(Long id, ProductUpdateRequestDTO productUpdateRequestDTO) {
+    public Product update(Long id, ProductUpdateRequestDto productUpdateRequestDto) {
         Product product = findById(id);
-        Product productUpdated = productMapper.fromProductUpdateRequestDtoToEntity(productUpdateRequestDTO, product);
+        Product productUpdated = productMapper.fromProductUpdateRequestDtoToEntity(productUpdateRequestDto, product);
         return productRepository.save(productUpdated);
     }
 

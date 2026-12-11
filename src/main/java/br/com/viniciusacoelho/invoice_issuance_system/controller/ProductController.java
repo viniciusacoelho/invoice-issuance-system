@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.controller;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductUpdateRequestDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductUpdateRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Product;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Category;
 import br.com.viniciusacoelho.invoice_issuance_system.service.ProductService;
@@ -31,8 +31,8 @@ public class ProductController {
     private ProductService productService;
 
     @PostMapping
-    public ResponseEntity<Product> create(@Valid @RequestBody ProductRequestDTO productRequestDTO) {
-        Product product = productService.create(productRequestDTO);
+    public ResponseEntity<Product> create(@Valid @RequestBody ProductRequestDto productRequestDto) {
+        Product product = productService.create(productRequestDto);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(product.getId())
@@ -46,8 +46,8 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Product> update(@PathVariable("id") Long id, @Valid @RequestBody ProductUpdateRequestDTO productUpdateRequestDTO) {
-        return ResponseEntity.ok(productService.update(id, productUpdateRequestDTO));
+    public ResponseEntity<Product> update(@PathVariable("id") Long id, @Valid @RequestBody ProductUpdateRequestDto productUpdateRequestDto) {
+        return ResponseEntity.ok(productService.update(id, productUpdateRequestDto));
     }
 
     @DeleteMapping("/{id}")

@@ -1,6 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.exception.handler;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.response.ErrorResponseDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.ErrorResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.AlreadyExistsException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.BadRequestException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.InvalidCredentialsException;
@@ -61,7 +61,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(FeignException.class)
     public ResponseEntity<Object> handleFeignException(FeignException e, WebRequest request) {
-        ErrorResponseDTO errors = errorResponseDTO("CEP inválido!", HttpStatus.BAD_REQUEST, request.getDescription(false).replace("uri=", ""));
+        ErrorResponseDto errors = errorResponseDto("CEP inválido!", HttpStatus.BAD_REQUEST, request.getDescription(false).replace("uri=", ""));
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
     }
 
@@ -74,12 +74,12 @@ public class GlobalExceptionHandler {
     }
 
     private ResponseEntity<Object> handle(Exception e, HttpStatus status, WebRequest request) {
-        ErrorResponseDTO errors = errorResponseDTO(e.getMessage(), status, request.getDescription(false).replace("uri=", ""));
+        ErrorResponseDto errors = errorResponseDto(e.getMessage(), status, request.getDescription(false).replace("uri=", ""));
         return ResponseEntity.status(status).body(errors);
     }
 
-    private ErrorResponseDTO errorResponseDTO(String message, HttpStatus status, String path) {
-        return ErrorResponseDTO.builder()
+    private ErrorResponseDto errorResponseDto(String message, HttpStatus status, String path) {
+        return ErrorResponseDto.builder()
                 .timestamp(LocalDateTime.now())
                 .statusCode(status.value())
                 .httpStatus(status.name())

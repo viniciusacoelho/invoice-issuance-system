@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceItemResponseDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceItemResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.mapper.InvoiceItemMapper;
 import br.com.viniciusacoelho.invoice_issuance_system.model.InvoiceItem;
 import br.com.viniciusacoelho.invoice_issuance_system.repository.InvoiceItemRepository;
@@ -26,16 +26,16 @@ public class InvoiceItemService {
     private ProductService productService;
 
     @Transactional
-    public List<InvoiceItem> create(Long invoiceId, InvoiceRequestDTO invoiceRequestDTO) {
+    public List<InvoiceItem> create(Long invoiceId, InvoiceRequestDto invoiceRequestDTO) {
         List<InvoiceItem> invoiceItems = new ArrayList<>();
-        for (int i = 0; i < invoiceRequestDTO.invoiceItemsDTO().size(); i++) {
-            InvoiceItem invoiceItem = invoiceItemMapper.fromInvoiceRequestDtoToEntity(invoiceRequestDTO.invoiceItemsDTO().get(i), invoiceId);
+        for (int i = 0; i < invoiceRequestDTO.invoiceItemsRequestDto().size(); i++) {
+            InvoiceItem invoiceItem = invoiceItemMapper.fromInvoiceItemRequestDtoToEntity(invoiceRequestDTO.invoiceItemsRequestDto().get(i), invoiceId);
             add(invoiceItem.getProductId(), invoiceItem.getProductQuantity(), invoiceItems, invoiceItem);
         }
         return invoiceItemRepository.saveAll(invoiceItems);
     }
 
-    public List<InvoiceItemResponseDTO> findAllByInvoiceId(Long id) {
+    public List<InvoiceItemResponseDto> findAllByInvoiceId(Long id) {
         return invoiceItemRepository.findAllByInvoiceId(id);
     }
 

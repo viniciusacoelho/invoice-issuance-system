@@ -1,6 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.repository;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceResponseDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Invoice;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,7 +18,7 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
                 WHERE c.id = i.customerId AND u.id = i.userId
                 ORDER BY i.id ASC
             """)
-    List<InvoiceResponseDTO> findAllInvoices();
+    List<InvoiceResponseDto> findAllInvoices();
 
     @Query("""
             SELECT i.id, i.status, c.name, i.totalPrice, i.totalQuantity, i.issuedAt, i.createdAt, u.name
@@ -26,6 +26,6 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
                 WHERE c.id = i.customerId AND u.id = i.userId AND i.id = :id
                 ORDER BY i.id ASC
             """)
-    InvoiceResponseDTO findInvoiceById(Long id);
+    InvoiceResponseDto findInvoiceById(Long id);
 
 }

@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserUpdateRequestDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserUpdateRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.mapper.UserMapper;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.AlreadyExistsException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
@@ -26,11 +26,11 @@ public class UserService {
     @Autowired
     private PasswordEncoder encoder;
 
-    public User create(UserRequestDTO userRequestDTO) {
-        existsByEmail(userRequestDTO.email());
-        existsByUsername(userRequestDTO.username());
-        User user = userMapper.fromUserRequestDtoToEntity(userRequestDTO);
-        user.setPassword(encrypt(userRequestDTO.password().trim()));
+    public User create(UserRequestDto userRequestDto) {
+        existsByEmail(userRequestDto.email());
+        existsByUsername(userRequestDto.username());
+        User user = userMapper.fromUserRequestDtoToEntity(userRequestDto);
+        user.setPassword(encrypt(userRequestDto.password().trim()));
         return userRepository.save(user);
     }
 
@@ -39,15 +39,15 @@ public class UserService {
         return userRepository.findAll();
     }
 
-    public User update(Long id, UserUpdateRequestDTO userUpdateRequestDTO) {
+    public User update(Long id, UserUpdateRequestDto userUpdateRequestDto) {
         User user = findById(id);
-        if (!userUpdateRequestDTO.email().equalsIgnoreCase(user.getEmail())) {
-            existsByEmail(userUpdateRequestDTO.email());
+        if (!userUpdateRequestDto.email().equalsIgnoreCase(user.getEmail())) {
+            existsByEmail(userUpdateRequestDto.email());
         }
-        if (!userUpdateRequestDTO.username().equalsIgnoreCase(user.getUsername())) {
-            existsByUsername(userUpdateRequestDTO.username());
+        if (!userUpdateRequestDto.username().equalsIgnoreCase(user.getUsername())) {
+            existsByUsername(userUpdateRequestDto.username());
         }
-        User userUpdated = userMapper.fromUserUpdateRequestDtoToEntity(userUpdateRequestDTO, user);
+        User userUpdated = userMapper.fromUserUpdateRequestDtoToEntity(userUpdateRequestDto, user);
         return userRepository.save(userUpdated);
     }
 

@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.controller;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.LoginRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.response.SessionResponseDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.LoginRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.SessionResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Address;
 import br.com.viniciusacoelho.invoice_issuance_system.service.AddressService;
 import br.com.viniciusacoelho.invoice_issuance_system.service.LoginService;
@@ -36,14 +36,14 @@ public class ApplicationController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<SessionResponseDTO> login(@Valid @RequestBody LoginRequestDTO loginRequestDTO) {
-        return ResponseEntity.accepted().body(loginService.login(loginRequestDTO));
+    public ResponseEntity<SessionResponseDto> login(@Valid @RequestBody LoginRequestDto loginRequestDto) {
+        return ResponseEntity.accepted().body(loginService.login(loginRequestDto));
     }
 
 // TODO:
 //    @PostMapping("/logout")
-//    public ResponseEntity<User> logout(@Valid @RequestBody LoginDTO loginDTO) {
-//        return ResponseEntity.accepted().body(userService.login(loginDTO));
+//    public ResponseEntity<User> logout(@Valid @RequestBody LogoutDto logoutDto) {
+//        return ResponseEntity.accepted().body(userService.logout(logoutDto));
 //    }
 
     // TODO: Remove it, because it's just a endpoint for test addresses

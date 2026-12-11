@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.controller;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserUpdateRequestDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserUpdateRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.User;
 import br.com.viniciusacoelho.invoice_issuance_system.service.UserService;
 
@@ -30,8 +30,8 @@ public class UserController {
     private UserService userService;
 
     @PostMapping
-    public ResponseEntity<User> create(@Valid @RequestBody UserRequestDTO userRequestDTO) {
-        User user = userService.create(userRequestDTO);
+    public ResponseEntity<User> create(@Valid @RequestBody UserRequestDto userRequestDto) {
+        User user = userService.create(userRequestDto);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(user.getId())
@@ -45,8 +45,8 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<User> update(@PathVariable("id") Long id, @Valid @RequestBody UserUpdateRequestDTO userUpdateRequestDTO) {
-        return ResponseEntity.ok(userService.update(id, userUpdateRequestDTO));
+    public ResponseEntity<User> update(@PathVariable("id") Long id, @Valid @RequestBody UserUpdateRequestDto userUpdateRequestDto) {
+        return ResponseEntity.ok(userService.update(id, userUpdateRequestDto));
     }
 
     @DeleteMapping("/{id}")

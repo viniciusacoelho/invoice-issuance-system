@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotNull;
 
 import java.util.List;
 
-public record InvoiceRequestDTO(
+public record InvoiceRequestDto(
 
         @NotNull(message = "O usuário é obrigatório.")
         Long userId,
@@ -13,7 +13,7 @@ public record InvoiceRequestDTO(
         Long customerId,
 
         @NotNull(message = "O produto é obrigatório.")
-        List<InvoiceItemRequestDTO> invoiceItemsDTO
+        List<InvoiceItemRequestDto> invoiceItemsRequestDto
 
 ) {
 

@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
-public record ProductUpdateRequestDTO(
+public record ProductUpdateRequestDto(
 
         @Size(min = 3, max = 50, message = "O nome deve ter entre {min} e {max} caracteres.")
         String name,

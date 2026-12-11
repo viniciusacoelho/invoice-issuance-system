@@ -1,8 +1,8 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
 import br.com.viniciusacoelho.invoice_issuance_system.config.JwtConfig;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.LoginRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.response.SessionResponseDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.LoginRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.SessionResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Role;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.InvalidCredentialsException;
 import br.com.viniciusacoelho.invoice_issuance_system.model.User;
@@ -30,9 +30,9 @@ public class LoginService {
     private JwtConfig jwtConfig;
 
     // TODO: Consume control (how many times the user can make login in the system)
-    public SessionResponseDTO login(LoginRequestDTO loginRequestDTO) {
-        Optional<User> user = Optional.ofNullable(userService.findByUsername(loginRequestDTO.username()));
-        if (user.isPresent() && isPasswordMatches(loginRequestDTO.password(), user.get().getPassword())) {
+    public SessionResponseDto login(LoginRequestDto loginRequestDto) {
+        Optional<User> user = Optional.ofNullable(userService.findByUsername(loginRequestDto.username()));
+        if (user.isPresent() && isPasswordMatches(loginRequestDto.password(), user.get().getPassword())) {
             return session(user.get());
         }
         throw new InvalidCredentialsException();
@@ -42,8 +42,8 @@ public class LoginService {
         return encoder.matches(loginPassword, userPassword);
     }
 
-    private SessionResponseDTO session(User user) {
-        return SessionResponseDTO.builder()
+    private SessionResponseDto session(User user) {
+        return SessionResponseDto.builder()
                 .login(user.getUsername())
                 .token(JwtCreator.create(jwtConfig.getPrefix(), jwtConfig.getKey(), jwtObject(user)))
                 .build();

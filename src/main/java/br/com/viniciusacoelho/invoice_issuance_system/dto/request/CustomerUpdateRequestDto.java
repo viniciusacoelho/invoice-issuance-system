@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 import org.hibernate.validator.constraints.br.CNPJ;
 import org.hibernate.validator.constraints.br.CPF;
 
-public record CustomerUpdateRequestDTO(
+public record CustomerUpdateRequestDto(
 
         @Size(min = 3, max = 50, message = "O nome deve ter entre {min} e {max} caracteres.")
         String name,

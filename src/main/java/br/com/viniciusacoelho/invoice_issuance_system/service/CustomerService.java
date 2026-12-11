@@ -1,7 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerRequestDTO;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerUpdateRequestDTO;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerUpdateRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.AlreadyExistsException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
 import br.com.viniciusacoelho.invoice_issuance_system.mapper.CustomerMapper;
@@ -25,12 +25,12 @@ public class CustomerService {
     @Autowired
     private AddressService addressService;
 
-    public Customer create(CustomerRequestDTO customerRequestDTO) {
-        existsByEmail(customerRequestDTO.email());
-        existsByCpf(customerRequestDTO.cpf());
-        existsByCnpj(customerRequestDTO.cnpj());
-        Customer customer = customerMapper.fromCustomerRequestDTOtoEntity(customerRequestDTO);
-        customer.setAddress(addressService.findByCep(customerRequestDTO.cep()));
+    public Customer create(CustomerRequestDto customerRequestDto) {
+        existsByEmail(customerRequestDto.email());
+        existsByCpf(customerRequestDto.cpf());
+        existsByCnpj(customerRequestDto.cnpj());
+        Customer customer = customerMapper.fromCustomerRequestDTOtoEntity(customerRequestDto);
+        customer.setAddress(addressService.findByCep(customerRequestDto.cep()));
         return customerRepository.save(customer);
     }
 
@@ -39,19 +39,19 @@ public class CustomerService {
         return customerRepository.findAll();
     }
 
-    public Customer update(Long id, CustomerUpdateRequestDTO customerUpdateRequestDTO) {
+    public Customer update(Long id, CustomerUpdateRequestDto customerUpdateRequestDto) {
         Customer customer = findById(id);
-        if (!customer.getEmail().equalsIgnoreCase(customerUpdateRequestDTO.email())) {
-            existsByEmail(customerUpdateRequestDTO.email());
+        if (!customer.getEmail().equalsIgnoreCase(customerUpdateRequestDto.email())) {
+            existsByEmail(customerUpdateRequestDto.email());
         }
-        if (!customer.getCpf().equalsIgnoreCase(customerUpdateRequestDTO.cpf())) {
-            existsByCpf(customerUpdateRequestDTO.cpf());
+        if (!customer.getCpf().equalsIgnoreCase(customerUpdateRequestDto.cpf())) {
+            existsByCpf(customerUpdateRequestDto.cpf());
         }
-        if (!customer.getCnpj().equals(customerUpdateRequestDTO.cnpj())) {
-            existsByCnpj(customerUpdateRequestDTO.cnpj());
+        if (!customer.getCnpj().equals(customerUpdateRequestDto.cnpj())) {
+            existsByCnpj(customerUpdateRequestDto.cnpj());
         }
-        Customer customerUpdated = customerMapper.fromCustomerUpdateRequestDTOtoEntity(customerUpdateRequestDTO, customer);
-        customerUpdated.setAddress(addressService.findByCep(customerUpdateRequestDTO.cep()));
+        Customer customerUpdated = customerMapper.fromCustomerUpdateRequestDTOtoEntity(customerUpdateRequestDto, customer);
+        customerUpdated.setAddress(addressService.findByCep(customerUpdateRequestDto.cep()));
         return customerRepository.save(customer);
     }
 
