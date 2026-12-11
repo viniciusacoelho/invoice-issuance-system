@@ -60,8 +60,8 @@ public class InvoiceService {
         Invoice invoice = invoiceMapper.fromInvoiceRequestDtoToEntity(invoiceRequestDto);
         invoice.setSequentialNumber(calculateSequentialNumber());
         invoice.setInvoiceItems(invoiceItemService.create(invoice.getSequentialNumber(), invoiceRequestDto));
-        sumTotalProductQuantity(invoice, invoice.getInvoiceItems());
-        sumTotalPrice(invoice, invoice.getInvoiceItems());
+        invoice.setTotalQuantity(sumTotalProductQuantity(invoice.getInvoiceItems()));
+        invoice.setTotalPrice(sumTotalPrice(invoice.getTotalPrice(), invoice.getInvoiceItems()));
         Invoice newInvoice = invoiceRepository.save(invoice);
         idempotencyKeyService.update(keyReserved, invoice.getId());
         return newInvoice;
@@ -91,7 +91,7 @@ public class InvoiceService {
 //    public InvoiceResponseDTO issue(Long invoiceId, Long userId) {
         Invoice invoice = findById(id);
         if (isStatusOpen(invoice.getStatus())) {
-            setStatusClosed(invoice);
+            setStatusClosed(invoice); // TODO: Remove this method and place the setter here
             invoice.setIssuedAt(LocalDateTime.now());
             update(invoice);
             try {
@@ -129,23 +129,26 @@ public class InvoiceService {
         bufferedWriter.close();
     }
 
+    // TODO: Do not allow the addition of products to invoices that have already been issued.
     public Invoice addProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
         Invoice invoice = findById(invoiceId);
         List<InvoiceItem> invoiceItems = invoiceItemService.create(invoiceId, invoiceRequestDto);
-        sumTotalProductQuantity(invoice, invoiceItems);
-        sumTotalPrice(invoice, invoiceItems);
+        invoice.setTotalQuantity(sumTotalProductQuantity(invoiceItems));
+        invoice.setTotalPrice(sumTotalPrice(invoice.getTotalPrice(), invoiceItems));
         invoice.getInvoiceItems().addAll(invoiceItems);
         return update(invoice);
     }
 
+    // TODO: Do not allow the removal of products to invoices that have already been issued.
     public Invoice removeProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
         Invoice invoice = findById(invoiceId);
         for (int i = 0; i < invoice.getInvoiceItems().size(); i++) {
             Long productId = invoiceRequestDto.invoiceItemsRequestDto().get(i).productId();
             int productQuantity = invoiceRequestDto.invoiceItemsRequestDto().get(i).productQuantity();
             if (productId.equals(invoice.getInvoiceItems().get(i).getProductId())) {
-                subtractTotalProductQuantity(invoice, productQuantity);
-                subtractTotalPrice(invoice, productId, productQuantity);
+                Product product = productService.findById(productId);
+                invoice.setTotalQuantity(subtractTotalProductQuantity(invoice.getTotalQuantity(), productQuantity));
+                invoice.setTotalPrice(subtractTotalPrice(invoice.getTotalPrice(), product.getPrice(), productQuantity));
                 invoiceItemService.remove(productId, productQuantity, invoice.getInvoiceItems(), invoice.getInvoiceItems().get(i));
             }
         }
@@ -175,43 +178,31 @@ public class InvoiceService {
         }
     }
 
-    private void sumTotalProductQuantity(Invoice invoice, List<InvoiceItem> invoiceItems) {
-        int productQuantity = calculateProductQuantity(invoiceItems);
-        invoice.setTotalQuantity(invoice.getTotalQuantity() + productQuantity);
-    }
-
-    private void subtractTotalProductQuantity(Invoice invoice, int productQuantity) {
-        invoice.setTotalQuantity(invoice.getTotalQuantity() - productQuantity);
-    }
-
-    private void sumTotalPrice(Invoice invoice, List<InvoiceItem> invoiceItems) {
-        for (InvoiceItem invoiceItem : invoiceItems) {
-            Product product = productService.findById(invoiceItem.getProductId());
-            invoice.setTotalPrice(calculateSumTotalPrice(invoice.getTotalPrice(), product.getPrice(), invoiceItem.getProductQuantity()));
-        }
-    }
-
-    private void subtractTotalPrice(Invoice invoice, Long productId, int productQuantity) {
-        Product product = productService.findById(productId);
-        invoice.setTotalPrice(calculateSubtractTotalPrice(invoice.getTotalPrice(), product.getPrice(), productQuantity));
-    }
-
-    private static int calculateProductQuantity(List<InvoiceItem> invoiceItems) {
+    private static int sumTotalProductQuantity(List<InvoiceItem> invoiceItems) {
         return invoiceItems.stream()
                 .mapToInt(InvoiceItem::getProductQuantity)
                 .sum();
     }
 
-    private static BigDecimal calculateSumTotalPrice(BigDecimal totalPrice, BigDecimal price, int quantity) {
-        return totalPrice
-                .add(price)
-                .multiply(new BigDecimal(quantity));
+    private static int subtractTotalProductQuantity(int totalQuantity, int productQuantity) {
+        return totalQuantity - productQuantity;
     }
 
-    private static BigDecimal calculateSubtractTotalPrice(BigDecimal totalPrice, BigDecimal price, int quantity) {
+    private BigDecimal sumTotalPrice(BigDecimal totalPrice, List<InvoiceItem> invoiceItems) {
+        BigDecimal result = BigDecimal.ZERO;
+        for (InvoiceItem invoiceItem : invoiceItems) {
+            Product product = productService.findById(invoiceItem.getProductId());
+            result = totalPrice
+                    .add(product.getPrice())
+                    .multiply(new BigDecimal(invoiceItem.getProductQuantity()));
+        }
+        return result;
+    }
+
+    private static BigDecimal subtractTotalPrice(BigDecimal totalPrice, BigDecimal productPrice, int productQuantity) {
         return totalPrice
-                .subtract(price)
-                .multiply(new BigDecimal(quantity));
+                .subtract(productPrice)
+                .multiply(new BigDecimal(productQuantity));
     }
 
     private long calculateSequentialNumber() {
