@@ -90,18 +90,16 @@ public class InvoiceService {
     public InvoiceResponseDto issue(Long id) {
 //    public InvoiceResponseDTO issue(Long invoiceId, Long userId) {
         Invoice invoice = findById(id);
-        if (isStatusOpen(invoice.getStatus())) {
-            setStatusClosed(invoice); // TODO: Remove this method and place the setter here
-            invoice.setIssuedAt(LocalDateTime.now());
-            update(invoice);
-            try {
-                createTxt(id);
-            } catch (IOException e) {
-                throw new InvoiceCannotBeIssuedException("A nota fiscal não pode ser emitida.");
-            }
-            return readById(id);
+        validateStatus(invoice.getStatus(), "ser emitida");
+        invoice.setStatus(InvoiceStatus.CLOSED);
+        invoice.setIssuedAt(LocalDateTime.now());
+        update(invoice);
+        try {
+            createTxt(id);
+        } catch (IOException e) {
+            throw new InvoiceCannotBeIssuedException("A nota fiscal não pode ser emitida.");
         }
-        throw new InvoiceCannotBeIssuedException("A nota fiscal deve estar em aberto para ser emitida.");
+        return readById(id);
     }
 
     public void createTxt(Long id) throws IOException {
@@ -129,9 +127,9 @@ public class InvoiceService {
         bufferedWriter.close();
     }
 
-    // TODO: Do not allow the addition of products to invoices that have already been issued.
     public Invoice addProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
         Invoice invoice = findById(invoiceId);
+        validateStatus(invoice.getStatus(), "adicionar produtos");
         List<InvoiceItem> invoiceItems = invoiceItemService.create(invoiceId, invoiceRequestDto);
         invoice.setTotalQuantity(sumTotalProductQuantity(invoiceItems));
         invoice.setTotalPrice(sumTotalPrice(invoice.getTotalPrice(), invoiceItems));
@@ -139,9 +137,9 @@ public class InvoiceService {
         return update(invoice);
     }
 
-    // TODO: Do not allow the removal of products to invoices that have already been issued.
     public Invoice removeProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
         Invoice invoice = findById(invoiceId);
+        validateStatus(invoice.getStatus(), "remover produtos");
         for (int i = 0; i < invoice.getInvoiceItems().size(); i++) {
             Long productId = invoiceRequestDto.invoiceItemsRequestDto().get(i).productId();
             int productQuantity = invoiceRequestDto.invoiceItemsRequestDto().get(i).productQuantity();
@@ -209,12 +207,18 @@ public class InvoiceService {
         return invoiceRepository.count() + 1;
     }
 
-    private static void setStatusClosed(Invoice invoice) {
-        invoice.setStatus(InvoiceStatus.CLOSED);
+    private static void validateStatus(InvoiceStatus status, String action) {
+        if (isStatusClosed(status)) {
+            throw new InvoiceCannotBeIssuedException("A nota fiscal deve estar em aberto para " + action + '.');
+        }
     }
 
     private static boolean isStatusOpen(InvoiceStatus invoiceStatus) {
         return invoiceStatus == InvoiceStatus.OPEN;
+    }
+
+    private static boolean isStatusClosed(InvoiceStatus invoiceStatus) {
+        return invoiceStatus == InvoiceStatus.CLOSED;
     }
 
 }
