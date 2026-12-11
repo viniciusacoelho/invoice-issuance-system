@@ -1,6 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.security;
 
-import br.com.viniciusacoelho.invoice_issuance_system.config.JWTConfig;
+import br.com.viniciusacoelho.invoice_issuance_system.config.JwtConfig;
 
 import io.jsonwebtoken.JwtException;
 
@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.jspecify.annotations.NonNull;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -20,17 +21,17 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
-public class JWTFilter extends OncePerRequestFilter {
+public class JwtFilter extends OncePerRequestFilter {
 
     @Autowired
-    private JWTConfig jwtConfig;
+    private JwtConfig JwtConfig;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull FilterChain filterChain) throws ServletException, IOException {
-        String token = request.getHeader(JWTCreator.HEADER_AUTHORIZATION);
+        String token = request.getHeader(JwtCreator.HEADER_AUTHORIZATION);
         try {
             if (token != null && !token.isEmpty()) {
-                JWTObject tokenObject = JWTCreator.create(token, jwtConfig.getPrefix(), jwtConfig.getKey());
+                JwtObject tokenObject = JwtCreator.create(token, JwtConfig.getPrefix(), JwtConfig.getKey());
                 List<SimpleGrantedAuthority> authorities = authorities(tokenObject.getRoles());
                 UsernamePasswordAuthenticationToken userToken = new UsernamePasswordAuthenticationToken(tokenObject.getSubject(), null, authorities);
                 SecurityContextHolder.getContext().setAuthentication(userToken);

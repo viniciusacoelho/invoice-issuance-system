@@ -1,13 +1,13 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
-import br.com.viniciusacoelho.invoice_issuance_system.config.JWTConfig;
+import br.com.viniciusacoelho.invoice_issuance_system.config.JwtConfig;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.LoginRequestDTO;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.SessionResponseDTO;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Role;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.InvalidCredentialsException;
 import br.com.viniciusacoelho.invoice_issuance_system.model.User;
-import br.com.viniciusacoelho.invoice_issuance_system.security.JWTCreator;
-import br.com.viniciusacoelho.invoice_issuance_system.security.JWTObject;
+import br.com.viniciusacoelho.invoice_issuance_system.security.JwtCreator;
+import br.com.viniciusacoelho.invoice_issuance_system.security.JwtObject;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -27,7 +27,7 @@ public class LoginService {
     private PasswordEncoder encoder;
 
     @Autowired
-    private JWTConfig jwtConfig;
+    private JwtConfig jwtConfig;
 
     // TODO: Consume control (how many times the user can make login in the system)
     public SessionResponseDTO login(LoginRequestDTO loginRequestDTO) {
@@ -45,12 +45,12 @@ public class LoginService {
     private SessionResponseDTO session(User user) {
         return SessionResponseDTO.builder()
                 .login(user.getUsername())
-                .token(JWTCreator.create(jwtConfig.getPrefix(), jwtConfig.getKey(), jwtObject(user)))
+                .token(JwtCreator.create(jwtConfig.getPrefix(), jwtConfig.getKey(), jwtObject(user)))
                 .build();
     }
 
-    private JWTObject jwtObject(User user) {
-        return JWTObject.builder()
+    private JwtObject jwtObject(User user) {
+        return JwtObject.builder()
                 .subject(user.getUsername())
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + jwtConfig.getExpiration()))

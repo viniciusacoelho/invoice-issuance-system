@@ -6,38 +6,43 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 import javax.crypto.SecretKey;
+
 import java.util.List;
 
-public class JWTCreator {
+public class JwtCreator {
 
     protected static final String HEADER_AUTHORIZATION = "Authorization";
 
-    private static final String ROLES_AUTHORITIES = "authorities";
+    private static final String ROLE_AUTHORITIES = "authorities";
 
-    public static String create(String prefix, String key, JWTObject jwtObject) {
+    public static String create(String prefix, String key, JwtObject jwtObject) {
         String token = Jwts.builder()
                 .subject(jwtObject.getSubject())
                 .issuedAt(jwtObject.getIssuedAt())
                 .expiration(jwtObject.getExpiration())
-                .claim(ROLES_AUTHORITIES, checkRoles(jwtObject.getRoles()))
+                .claim(ROLE_AUTHORITIES, checkRoles(jwtObject.getRoles()))
                 .signWith(secretKey(key), Jwts.SIG.HS512)
                 .compact();
         return prefix + " " + token;
     }
 
-    public static JWTObject create(String token, String prefix, String key) {
-        token = token.replace(prefix + " ", "");
-        Claims claims = Jwts.parser()
+    @SuppressWarnings("unchecked")
+    public static JwtObject create(String token, String prefix, String key) {
+        Claims claims = getClaims(token.replace(prefix + " ", ""), key);
+        return JwtObject.builder()
+                .subject(claims.getSubject())
+                .expiration(claims.getExpiration())
+                .issuedAt(claims.getIssuedAt())
+                .roles(claims.get(ROLE_AUTHORITIES, List.class))
+                .build();
+    }
+
+    private static Claims getClaims(String token, String key) {
+        return Jwts.parser()
                 .verifyWith(secretKey(key))
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-        return JWTObject.builder()
-                .subject(claims.getSubject())
-                .expiration(claims.getExpiration())
-                .issuedAt(claims.getIssuedAt())
-                .roles(claims.get(ROLES_AUTHORITIES, List.class))
-                .build();
     }
 
     private static SecretKey secretKey(String key) {

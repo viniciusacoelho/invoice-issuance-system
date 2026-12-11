@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @ConfigurationProperties(prefix = "security.config")
 @Data
-public class JWTConfig {
+public class JwtConfig {
 
     private String prefix;
 

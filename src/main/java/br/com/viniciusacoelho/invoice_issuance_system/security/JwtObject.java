@@ -8,7 +8,7 @@ import java.util.List;
 
 @Data
 @Builder
-public class JWTObject {
+public class JwtObject {
 
     private String subject;
 
