@@ -1,6 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.config;
 
-import br.com.viniciusacoelho.invoice_issuance_system.security.JWTFilter;
+import br.com.viniciusacoelho.invoice_issuance_system.security.JwtFilter;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -42,7 +42,7 @@ public class WebSecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/users").permitAll()
                         .requestMatchers(HttpMethod.GET, "/users").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/users/{username}", "/users/find/{name}").permitAll()
-                        // TODO: The user can only update/delete using their own account.
+                        // TODO: The user can only update/delete using their own account. (I think is it: .authenticated())
                         .requestMatchers(HttpMethod.PUT, "/users/{id}").hasAnyRole("ADMIN", "USER")
                         .requestMatchers(HttpMethod.DELETE, "/users/{id}").hasAnyRole("ADMIN", "USER")
                         .requestMatchers(HttpMethod.POST, "/customers").permitAll()
@@ -56,8 +56,8 @@ public class WebSecurityConfig {
     }
 
     @Bean
-    public JWTFilter jwtFilter() {
-        return new JWTFilter();
+    public JwtFilter jwtFilter() {
+        return new JwtFilter();
     }
 
     @Bean

@@ -29,7 +29,7 @@ public class CustomerService {
         existsByEmail(customerRequestDto.email());
         existsByCpf(customerRequestDto.cpf());
         existsByCnpj(customerRequestDto.cnpj());
-        Customer customer = customerMapper.fromCustomerRequestDTOtoEntity(customerRequestDto);
+        Customer customer = customerMapper.fromCustomerRequestDtoToEntity(customerRequestDto);
         customer.setAddress(addressService.findByCep(customerRequestDto.cep()));
         return customerRepository.save(customer);
     }
@@ -50,7 +50,7 @@ public class CustomerService {
         if (!customer.getCnpj().equals(customerUpdateRequestDto.cnpj())) {
             existsByCnpj(customerUpdateRequestDto.cnpj());
         }
-        Customer customerUpdated = customerMapper.fromCustomerUpdateRequestDTOtoEntity(customerUpdateRequestDto, customer);
+        Customer customerUpdated = customerMapper.fromCustomerUpdateRequestDtoToEntity(customerUpdateRequestDto, customer);
         customerUpdated.setAddress(addressService.findByCep(customerUpdateRequestDto.cep()));
         return customerRepository.save(customer);
     }

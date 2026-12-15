@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @Component
 public class CustomerMapper {
 
-    public Customer fromCustomerRequestDTOtoEntity(CustomerRequestDto customerRequestDto) {
+    public Customer fromCustomerRequestDtoToEntity(CustomerRequestDto customerRequestDto) {
         return Customer.builder()
                 .name(customerRequestDto.name())
                 .email(customerRequestDto.email())
@@ -22,7 +22,7 @@ public class CustomerMapper {
                 .build();
     }
 
-    public Customer fromCustomerUpdateRequestDTOtoEntity(CustomerUpdateRequestDto customerUpdateRequestDto, Customer customer) {
+    public Customer fromCustomerUpdateRequestDtoToEntity(CustomerUpdateRequestDto customerUpdateRequestDto, Customer customer) {
         customer.setName(customerUpdateRequestDto.name());
         customer.setEmail(customerUpdateRequestDto.email());
         customer.setPhone(customerUpdateRequestDto.phone());
