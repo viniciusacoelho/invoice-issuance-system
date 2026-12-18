@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "idempotency_key")
+@Table(name = "idempotency_keys")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
