@@ -1,0 +1,13 @@
+package br.com.viniciusacoelho.invoice_issuance_system.dto.response;
+
+import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Category;
+
+import lombok.Builder;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Builder
+public record ProductResponseDto(Long id, String name, String description, BigDecimal price, Integer stock, Category category, LocalDateTime createdAt) {
+
+}
