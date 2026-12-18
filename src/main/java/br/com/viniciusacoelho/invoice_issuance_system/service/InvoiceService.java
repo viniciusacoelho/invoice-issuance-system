@@ -103,26 +103,27 @@ public class InvoiceService {
 
     public void createTxt(Long id) throws IOException {
         InvoiceResponseDto invoice = readById(id);
+        String LINE = "-".repeat(61);
         File file = new File("issues\\invoice-" + invoice.getId() + ".txt");
         BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file.getPath()));
-        bufferedWriter.write("-------------------------------------------------------------\n                         NOTA FISCAL\n-------------------------------------------------------------\n\n");
+        bufferedWriter.write(LINE + "\n                         NOTA FISCAL\n" + LINE + "\n\n");
         bufferedWriter.write("ID:        " + invoice.getId().toString() + '\n');
         bufferedWriter.write("Status:    " + (isStatusOpen(invoice.getStatus()) ? "" : "Fechado\n"));
         bufferedWriter.write("Cliente:   " + invoice.getCustomerName() + '\n');
         bufferedWriter.write("Usuário:   " + invoice.getUserName() + '\n');
         bufferedWriter.write("Emitido:   " + TimeUtil.formatDateTime(invoice.getIssuedAt()) + '\n');
         bufferedWriter.write("Criado em: " + TimeUtil.formatDateTime(invoice.getCreatedAt()) + "\n\n");
-        bufferedWriter.write("-------------------------------------------------------------\nProdutos:\n-------------------------------------------------------------\nID     Produto                      Qtd.          Preço unit.\n");
+        bufferedWriter.write(LINE + "\nProdutos:\n" + LINE + "\nID     Produto                      Qtd.          Preço unit.\n");
         for (int i = 0; i < invoice.getInvoiceItemsResponseDto().size(); i++) {
             bufferedWriter.write(invoice.getInvoiceItemsResponseDto().get(i).id().toString());
             bufferedWriter.write(" - " + invoice.getInvoiceItemsResponseDto().get(i).name());
             bufferedWriter.write("               " + invoice.getInvoiceItemsResponseDto().get(i).quantity() + 'x');
             bufferedWriter.write("   R$ " + invoice.getInvoiceItemsResponseDto().get(i).price().toString().replace('.', ',') + '\n');
         }
-        bufferedWriter.write("\n-------------------------------------------------------------\n");
+        bufferedWriter.write("\n" + LINE + "\n");
         bufferedWriter.write("Total de itens: " + invoice.getTotalQuantity() + 'x');
         bufferedWriter.write("\nValor total: R$ " + invoice.getTotalPrice().toString().replace('.', ','));
-        bufferedWriter.write("\n-------------------------------------------------------------");
+        bufferedWriter.write("\n" + LINE);
         bufferedWriter.close();
     }
 
