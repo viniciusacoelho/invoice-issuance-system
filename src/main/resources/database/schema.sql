@@ -18,7 +18,7 @@ CREATE TABLE invoice_items(
     product_id INTEGER NOT NULL,
     product_quantity INT NOT NULL,
     created_at TIMESTAMP NOT NULL,
-    FOREIGN KEY (invoice_id) REFERENCES invoices(id)
+    FOREIGN KEY (invoice_id) REFERENCES invoices(id),
     FOREIGN KEY (product_id) REFERENCES products(id)
 );
 
@@ -36,7 +36,8 @@ CREATE TABLE products(
     description TEXT NOT NULL,
     price NUMERIC(38, 2) NOT NULL,
     stock INT NOT NULL,
-    category VARCHAR(50) NOT NULL
+    category VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP NOT NULL
 );
 
 CREATE TABLE users(
