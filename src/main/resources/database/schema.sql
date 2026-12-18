@@ -77,3 +77,11 @@ CREATE TABLE addresses(
     ddd VARCHAR(255),
     siafi VARCHAR(255)
 );
+
+CREATE TABLE idempotency_keys(
+    id SERIAL PRIMARY KEY,
+    invoice_id INTEGER NOT NULL,
+    status VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP NOT NULL,
+    FOREIGN KEY (invoice_id) REFERENCES invoices(id)
+);
