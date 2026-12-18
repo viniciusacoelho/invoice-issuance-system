@@ -2,6 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.mapper;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserUpdateRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.UserResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.User;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Role;
 
@@ -22,6 +23,21 @@ public class UserMapper {
                 .createdAt(LocalDateTime.now())
                 .roles(List.of(Role.USER))
 //                .roles(List.of(Role.ADMIN))
+                .build();
+    }
+
+    public List<UserResponseDto> fromUserToUserResponseDto(List<User> users) {
+        return users.stream()
+                .map(this::fromUserToUserResponseDto)
+                .toList();
+    }
+
+    private UserResponseDto fromUserToUserResponseDto(User user) {
+        return UserResponseDto.builder()
+                .id(user.getId())
+                .email(user.getEmail())
+                .birthDate(user.getBirthDate())
+                .createdAt(user.getCreatedAt())
                 .build();
     }
 

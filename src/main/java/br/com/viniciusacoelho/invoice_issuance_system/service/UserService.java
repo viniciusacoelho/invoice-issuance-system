@@ -2,6 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.service;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserUpdateRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.UserResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.mapper.UserMapper;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.AlreadyExistsException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
@@ -34,9 +35,9 @@ public class UserService {
         return userRepository.save(user);
     }
 
-    public List<User> read() {
+    public List<UserResponseDto> read() {
         hasUsers();
-        return userRepository.findAll();
+        return userMapper.fromUserToUserResponseDto(userRepository.findAll());
     }
 
     public User update(Long id, UserUpdateRequestDto userUpdateRequestDto) {

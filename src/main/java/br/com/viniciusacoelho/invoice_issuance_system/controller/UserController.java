@@ -2,6 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.controller;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserUpdateRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.UserResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.User;
 import br.com.viniciusacoelho.invoice_issuance_system.service.UserService;
 
@@ -41,7 +42,7 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<List<User>> read() {
+    public ResponseEntity<List<UserResponseDto>> read() {
         return ResponseEntity.ok(userService.read());
     }
 
