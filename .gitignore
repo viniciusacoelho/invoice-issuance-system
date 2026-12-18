@@ -37,4 +37,4 @@ build/
 .env.local
 .env.*.local
 
-/issues/invoice-*.txt
+issues/invoice-*.txt
