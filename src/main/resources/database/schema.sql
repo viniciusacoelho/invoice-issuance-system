@@ -1,11 +1,15 @@
 CREATE TABLE invoices(
     id SERIAL PRIMARY KEY,
+    customer_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
     sequential_number INT UNIQUE NOT NULL,
-    invoice_status VARCHAR(255) NOT NULL,
+    status VARCHAR(255) NOT NULL,
     total_price NUMERIC(38, 2) NOT NULL,
     total_product_quantity INT NOT NULL,
     issued_at TIMESTAMP,
-    created_at TIMESTAMP NOT NULL
+    created_at TIMESTAMP NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers(id),
+    FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
 CREATE TABLE invoice_items(
