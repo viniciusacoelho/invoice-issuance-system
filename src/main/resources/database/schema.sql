@@ -13,8 +13,12 @@ CREATE TABLE invoices(
 );
 
 CREATE TABLE invoice_items(
+    id SERIAL PRIMARY KEY,
+    invoice_id INTEGER NOT NULL,
     product_id INTEGER NOT NULL,
     product_quantity INT NOT NULL,
+    created_at TIMESTAMP NOT NULL,
+    FOREIGN KEY (invoice_id) REFERENCES invoices(id)
     FOREIGN KEY (product_id) REFERENCES products(id)
 );
 
