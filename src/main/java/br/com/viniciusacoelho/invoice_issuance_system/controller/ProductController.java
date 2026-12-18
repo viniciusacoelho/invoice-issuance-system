@@ -2,6 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.controller;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductUpdateRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.ProductResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Product;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Category;
 import br.com.viniciusacoelho.invoice_issuance_system.service.ProductService;
@@ -42,7 +43,7 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Product>> read() {
+    public ResponseEntity<List<ProductResponseDto>> read() {
         return ResponseEntity.ok(productService.read());
     }
 

@@ -2,6 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.service;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductUpdateRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.ProductResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.BadRequestException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
 import br.com.viniciusacoelho.invoice_issuance_system.mapper.ProductMapper;
@@ -30,9 +31,9 @@ public class ProductService {
         return productRepository.save(product);
     }
 
-    public List<Product> read() {
+    public List<ProductResponseDto> read() {
         hasProducts();
-        return productRepository.findAll();
+        return productMapper.fromProductToProductResponseDto(productRepository.findAll());
     }
 
     public Product update(Long id, ProductUpdateRequestDto productUpdateRequestDto) {

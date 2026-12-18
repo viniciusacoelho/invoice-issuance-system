@@ -2,11 +2,13 @@ package br.com.viniciusacoelho.invoice_issuance_system.mapper;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductUpdateRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.ProductResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Product;
 
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Component
 public class ProductMapper {
@@ -19,6 +21,24 @@ public class ProductMapper {
                 .stock(productRequestDto.stock())
                 .category(productRequestDto.category())
                 .createdAt(LocalDateTime.now())
+                .build();
+    }
+
+    public List<ProductResponseDto> fromProductToProductResponseDto(List<Product> products) {
+        return products.stream()
+                .map(this::fromProductToProductResponseDto)
+                .toList();
+    }
+
+    private ProductResponseDto fromProductToProductResponseDto(Product product) {
+        return ProductResponseDto.builder()
+                .id(product.getId())
+                .name(product.getName())
+                .description(product.getDescription())
+                .price(product.getPrice())
+                .stock(product.getStock())
+                .category(product.getCategory())
+                .createdAt(product.getCreatedAt())
                 .build();
     }
 
