@@ -2,6 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.controller;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerUpdateRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.CustomerResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Customer;
 import br.com.viniciusacoelho.invoice_issuance_system.service.CustomerService;
 
@@ -39,7 +40,7 @@ public class CustomerController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Customer>> read() {
+    public ResponseEntity<List<CustomerResponseDto>> read() {
         return ResponseEntity.ok(customerService.read());
     }
 

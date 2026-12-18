@@ -2,6 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.service;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerUpdateRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.response.CustomerResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.AlreadyExistsException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
 import br.com.viniciusacoelho.invoice_issuance_system.mapper.CustomerMapper;
@@ -34,9 +35,9 @@ public class CustomerService {
         return customerRepository.save(customer);
     }
 
-    public List<Customer> read() {
+    public List<CustomerResponseDto> read() {
         hasCustomers();
-        return customerRepository.findAll();
+        return customerMapper.fromCustomerToCustomerResponseDto(customerRepository.findAll());
     }
 
     public Customer update(Long id, CustomerUpdateRequestDto customerUpdateRequestDto) {
