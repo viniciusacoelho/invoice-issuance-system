@@ -26,12 +26,12 @@ public class ApplicationController {
     private AddressService addressService;
 
     @GetMapping
-    public String init() {
-        return "Seja Bem-vindo ao Sistema de Emissão de Notas Fiscais!";
+    public ResponseEntity<String> init() {
+        return ResponseEntity.ok("Seja Bem-vindo ao Sistema de Emissão de Notas Fiscais!");
     }
 
     @GetMapping("/home")
-    public String home() {
+    public ResponseEntity<String> home() {
         return init();
     }
 
@@ -46,10 +46,14 @@ public class ApplicationController {
 //        return ResponseEntity.accepted().body(userService.logout(logoutDto));
 //    }
 
-    // TODO: Remove it, because it's just a endpoint for test addresses
     @GetMapping("/address/{cep}")
-    public Address findByCep(@PathVariable("cep") String cep) {
-        return addressService.findByCep(cep);
+    public ResponseEntity<Address> findByCep(@PathVariable("cep") String cep) {
+        return ResponseEntity.ok(addressService.findByCep(cep));
+    }
+
+    @GetMapping("/termsOfService")
+    public ResponseEntity<String> termsOfService() {
+        return ResponseEntity.ok("Termos de Serviço do Sistema de Emissão de Notas Fiscais.");
     }
 
 }

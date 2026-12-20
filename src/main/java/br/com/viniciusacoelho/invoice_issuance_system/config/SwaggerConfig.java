@@ -21,6 +21,7 @@ public class SwaggerConfig {
         return new Info()
                 .title("Invoice Issuance System API")
                 .description("RESTful API for managing and issuing invoices, developed using Java, Spring Boot, and PostgreSQL.")
+                .termsOfService("/termsOfService")
                 .contact(contact())
                 .license(license())
                 .version("1.0.0")
