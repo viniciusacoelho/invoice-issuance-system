@@ -1,10 +1,26 @@
+CREATE TABLE addresses(
+    cep VARCHAR(255) PRIMARY KEY,
+    logradouro VARCHAR(255),
+    complemento VARCHAR(255),
+    unidade VARCHAR(255),
+    bairro VARCHAR(255),
+    localidade VARCHAR(255),
+    uf VARCHAR(255),
+    estado VARCHAR(255),
+    regiao VARCHAR(255),
+    ibge VARCHAR(255),
+    gia VARCHAR(255),
+    ddd VARCHAR(255),
+    siafi VARCHAR(255)
+);
+
 CREATE TABLE users(
     id SERIAL PRIMARY KEY,
     name VARCHAR(50) NOT NULL,
     email VARCHAR(50) UNIQUE NOT NULL,
     username VARCHAR(50) UNIQUE NOT NULL,
     password VARCHAR(100) NOT NULL,
-    birth_date TIMESTAMP NOT NULL,
+    birth_date DATE NOT NULL,
     roles VARCHAR(255) NOT NULL,
     created_at TIMESTAMP NOT NULL
 );
@@ -14,10 +30,11 @@ CREATE TABLE customers(
     name VARCHAR(50) NOT NULL,
     email VARCHAR(50) UNIQUE NOT NULL,
     phone VARCHAR(20) NOT NULL,
-    cpf VARCHAR(14) UNIQUE NOT NULL,
-    cnpj VARCHAR(18) UNIQUE NOT NULL,
-    address_cep VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP NOT NULL
+    cpf CHAR(14) UNIQUE NOT NULL,
+    cnpj CHAR(18) UNIQUE NOT NULL,
+    address_cep CHAR(9) NOT NULL,
+    created_at TIMESTAMP NOT NULL,
+    FOREIGN KEY (address_cep) REFERENCES addresses(cep)
 );
 
 CREATE TABLE invoices(
@@ -60,22 +77,6 @@ CREATE TABLE invoices_invoice_items(
     invoice_items_id INTEGER NOT NULL,
     FOREIGN KEY (invoice_id) REFERENCES invoices(id),
     FOREIGN KEY (invoice_items_id) REFERENCES invoice_items(id)
-);
-
-CREATE TABLE addresses(
-    cep VARCHAR(255) NOT NULL,
-    logradouro VARCHAR(255),
-    complemento VARCHAR(255),
-    unidade VARCHAR(255),
-    bairro VARCHAR(255),
-    localidade VARCHAR(255),
-    uf VARCHAR(255),
-    estado VARCHAR(255),
-    regiao VARCHAR(255),
-    ibge VARCHAR(255),
-    gia VARCHAR(255),
-    ddd VARCHAR(255),
-    siafi VARCHAR(255)
 );
 
 CREATE TABLE idempotency_keys(
