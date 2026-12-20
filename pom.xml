@@ -12,7 +12,7 @@
     <artifactId>invoice-issuance-system</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>>Invoice Issuance System</name>
-    <description>REST API for issuing invoices and managing products, developed with Java, Spring Boot and PostgreSQL</description>
+    <description>RESTful API for managing and issuing invoices, developed using Java, Spring Boot, and PostgreSQL.</description>
     <url/>
     <licenses>
         <license/>
