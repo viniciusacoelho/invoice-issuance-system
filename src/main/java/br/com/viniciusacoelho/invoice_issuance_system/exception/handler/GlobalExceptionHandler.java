@@ -8,8 +8,6 @@ import br.com.viniciusacoelho.invoice_issuance_system.exception.InvoiceCannotBeI
 import br.com.viniciusacoelho.invoice_issuance_system.exception.NotFoundException;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.OperationAlreadyInProgressException;
 
-import feign.FeignException;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -57,12 +55,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(OperationAlreadyInProgressException.class)
     public ResponseEntity<Object> handleOperationAlreadyInProgressException(OperationAlreadyInProgressException e, WebRequest request) {
         return handle(e, HttpStatus.CONFLICT, request);
-    }
-
-    @ExceptionHandler(FeignException.class)
-    public ResponseEntity<Object> handleFeignException(FeignException e, WebRequest request) {
-        ErrorResponseDto errors = errorResponseDto("CEP inválido!", HttpStatus.BAD_REQUEST, request.getDescription(false).replace("uri=", ""));
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
