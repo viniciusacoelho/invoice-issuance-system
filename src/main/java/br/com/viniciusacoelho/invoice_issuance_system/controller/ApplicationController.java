@@ -1,10 +1,11 @@
 package br.com.viniciusacoelho.invoice_issuance_system.controller;
 
-import br.com.viniciusacoelho.invoice_issuance_system.client.ViaCepClient;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.LoginRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.SessionResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Address;
+import br.com.viniciusacoelho.invoice_issuance_system.service.AddressService;
 import br.com.viniciusacoelho.invoice_issuance_system.service.LoginService;
+import br.com.viniciusacoelho.invoice_issuance_system.util.validation.Cep;
 
 import jakarta.validation.Valid;
 
@@ -23,7 +24,7 @@ public class ApplicationController {
     private LoginService loginService;
 
     @Autowired
-    private ViaCepClient viaCepClient;
+    private AddressService addressService;
 
     @GetMapping
     public ResponseEntity<String> init() {
@@ -47,8 +48,8 @@ public class ApplicationController {
 //    }
 
     @GetMapping("/addresses/{cep}")
-    public ResponseEntity<Address> findByCep(@PathVariable("cep") String cep) {
-        return ResponseEntity.ok(viaCepClient.findByCep(cep));
+    public ResponseEntity<Address> findByCep(@Cep @PathVariable("cep") String cep) {
+        return ResponseEntity.ok(addressService.findByCep(cep));
     }
 
     @GetMapping("/termsOfService")
