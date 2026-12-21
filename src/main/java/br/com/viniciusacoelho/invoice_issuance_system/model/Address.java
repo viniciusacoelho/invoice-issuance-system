@@ -1,5 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
@@ -19,21 +21,28 @@ public class Address {
     @Id
     private String cep;
 
-    private String logradouro;
+    @JsonProperty("logradouro")
+    private String street;
 
-    private String complemento;
+    @JsonProperty("complemento")
+    private String complement;
 
-    private String unidade;
+    @JsonProperty("unidade")
+    private String unit;
 
-    private String bairro;
+    @JsonProperty("bairro")
+    private String neighborhood;
 
-    private String localidade;
+    @JsonProperty("localidade")
+    private String city;
 
     private String uf;
 
-    private String estado;
+    @JsonProperty("estado")
+    private String state;
 
-    private String regiao;
+    @JsonProperty("regiao")
+    private String region;
 
     private String ibge;
 
