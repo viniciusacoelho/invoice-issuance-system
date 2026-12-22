@@ -1,11 +1,14 @@
 package br.com.viniciusacoelho.invoice_issuance_system.dto.response;
 
+import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Role;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import lombok.Builder;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Builder
 public record UserResponseDto(
@@ -17,6 +20,8 @@ public record UserResponseDto(
         String email,
 
         String username,
+
+        List<Role> roles,
 
         @JsonFormat(pattern = "dd/MM/yyyy")
         LocalDate birthDate,

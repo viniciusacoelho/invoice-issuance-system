@@ -36,6 +36,7 @@ public class UserMapper {
         return UserResponseDto.builder()
                 .id(user.getId())
                 .email(user.getEmail())
+                .roles(user.getRoles())
                 .birthDate(user.getBirthDate())
                 .createdAt(user.getCreatedAt())
                 .updatedAt(user.getUpdatedAt())
