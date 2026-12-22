@@ -38,6 +38,7 @@ public class UserMapper {
                 .email(user.getEmail())
                 .birthDate(user.getBirthDate())
                 .createdAt(user.getCreatedAt())
+                .updatedAt(user.getUpdatedAt())
                 .build();
     }
 
@@ -46,6 +47,7 @@ public class UserMapper {
         user.setEmail(userUpdateRequestDto.email());
         user.setUsername(userUpdateRequestDto.username());
         user.setBirthDate(userUpdateRequestDto.birthDate());
+        user.setUpdatedAt(LocalDateTime.now());
         return user;
     }
 

@@ -26,6 +26,7 @@ public class IdempotencyKeyService {
     public IdempotencyKey update(IdempotencyKey idempotencyKey, Long invoiceId) {
         idempotencyKey.setStatus(IdempotencyKeyStatus.COMPLETED);
         idempotencyKey.setInvoiceId(invoiceId);
+        idempotencyKey.setUpdatedAt(LocalDateTime.now());
         return idempotencyKeyRepository.save(idempotencyKey);
     }
 

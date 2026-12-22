@@ -51,11 +51,13 @@ public class User {
 
     @Column(nullable = false)
     @Enumerated(value = EnumType.STRING)
-//    @ManyToOne
     private List<Role> roles;
 
     @Column(nullable = false)
     @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     private LocalDateTime createdAt;
+
+    @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
+    private LocalDateTime updatedAt;
 
 }

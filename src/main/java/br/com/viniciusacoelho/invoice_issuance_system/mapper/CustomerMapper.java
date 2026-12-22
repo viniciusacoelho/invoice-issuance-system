@@ -40,6 +40,7 @@ public class CustomerMapper {
                 .cnpj(customer.getCnpj())
                 .address(customer.getAddress())
                 .createdAt(customer.getCreatedAt())
+                .updatedAt(customer.getUpdatedAt())
                 .build();
     }
 
@@ -49,6 +50,7 @@ public class CustomerMapper {
         customer.setPhone(customerUpdateRequestDto.phone());
         customer.setCpf(customerUpdateRequestDto.cpf());
         customer.setCnpj(customerUpdateRequestDto.cnpj());
+        customer.setUpdatedAt(LocalDateTime.now());
         return customer;
     }
 

@@ -16,6 +16,7 @@ public class InvoiceItemMapper {
                 .productId(invoiceItemRequestDto.productId())
                 .productQuantity(invoiceItemRequestDto.productQuantity())
                 .createdAt(LocalDateTime.now())
+                .updatedAt(LocalDateTime.now())
                 .build();
     }
 

@@ -26,7 +26,10 @@ public record CustomerResponseDto(
         Address address,
 
         @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+
+        @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
+        LocalDateTime updatedAt
 
 ) {
 

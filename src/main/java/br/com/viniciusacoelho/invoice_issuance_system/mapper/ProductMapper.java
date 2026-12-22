@@ -39,6 +39,7 @@ public class ProductMapper {
                 .stock(product.getStock())
                 .category(product.getCategory())
                 .createdAt(product.getCreatedAt())
+                .createdAt(product.getCreatedAt())
                 .build();
     }
 
@@ -48,6 +49,7 @@ public class ProductMapper {
         product.setPrice(productUpdateRequestDto.price());
         product.setStock(productUpdateRequestDto.stock());
         product.setCategory(productUpdateRequestDto.category());
+        product.setUpdatedAt(LocalDateTime.now());
         return product;
     }
 

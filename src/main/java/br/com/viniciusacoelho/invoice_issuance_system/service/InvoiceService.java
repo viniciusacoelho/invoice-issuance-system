@@ -78,6 +78,7 @@ public class InvoiceService {
     }
 
     public Invoice update(Invoice invoice) {
+        invoice.setUpdatedAt(LocalDateTime.now());
         return invoiceRepository.save(invoice);
     }
 
