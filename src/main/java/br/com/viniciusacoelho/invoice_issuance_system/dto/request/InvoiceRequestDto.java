@@ -1,5 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.dto.request;
 
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.List;
@@ -12,7 +13,7 @@ public record InvoiceRequestDto(
         @NotNull(message = "O cliente é obrigatório.")
         Long customerId,
 
-        @NotNull(message = "O produto é obrigatório.")
+        @NotEmpty(message = "O produto é obrigatório.")
         List<InvoiceItemRequestDto> invoiceItemsRequestDto
 
 ) {
