@@ -1,5 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.dto.request;
 
+import br.com.viniciusacoelho.invoice_issuance_system.util.validation.CEP;
 import br.com.viniciusacoelho.invoice_issuance_system.util.validation.Phone;
 
 import jakarta.validation.constraints.Email;
@@ -26,6 +27,7 @@ public record CustomerUpdateRequestDto(
         @CNPJ(message = "O CNPJ deve ser válido.")
         String cnpj,
 
+        @CEP(message = "O CEP deve ser válido.")
         String cep
 
 ) {
