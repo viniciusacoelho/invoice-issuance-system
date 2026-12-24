@@ -1,13 +1,13 @@
 package br.com.viniciusacoelho.invoice_issuance_system.dto.request;
 
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 
 public record LoginRequestDto(
 
-        @NotNull(message = "O usuário é obrigatório.")
+        @NotBlank(message = "O usuário é obrigatório.")
         String username,
 
-        @NotNull(message = "A senha é obrigatória.")
+        @NotBlank(message = "A senha é obrigatória.")
         String password
 
 ) {

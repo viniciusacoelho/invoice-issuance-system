@@ -2,6 +2,7 @@ package br.com.viniciusacoelho.invoice_issuance_system.dto.request;
 
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Category;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -11,11 +12,11 @@ import java.math.BigDecimal;
 
 public record ProductRequestDto(
 
-        @NotNull(message = "O nome é obrigatório.")
+        @NotBlank(message = "O nome é obrigatório.")
         @Size(min = 3, max = 50, message = "O nome deve ter entre {min} e {max} caracteres.")
         String name,
 
-        @NotNull(message = "A descrição é obrigatória.")
+        @NotBlank(message = "A descrição é obrigatória.")
         @Size(min = 3, max = 1000, message = "A descrição deve ter entre 3 e 1000 caracteres.")
         String description,
 
