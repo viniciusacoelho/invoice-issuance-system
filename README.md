@@ -1,6 +1,6 @@
 ![Java](https://img.shields.io/badge/Java-26-orange?logo=openjdk)
-![Spring](https://img.shields.io/badge/Spring-4-green?logo=spring)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-blue?logo=postgresql)
+![Spring](https://img.shields.io/badge/Spring-4.1-green?logo=spring)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18.6-blue?logo=postgresql)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 # Sistema de Emissão de Notas Fiscais
