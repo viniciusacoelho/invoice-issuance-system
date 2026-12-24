@@ -21,7 +21,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Constraint(validatedBy = {})
 @Target({ FIELD, PARAMETER, METHOD, ANNOTATION_TYPE, CONSTRUCTOR, TYPE_USE })
 @Retention(RUNTIME)
-public @interface Cep {
+public @interface CEP {
 
     String message() default "CEP inválido!";
 

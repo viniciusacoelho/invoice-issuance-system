@@ -1,6 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.dto.request;
 
-import br.com.viniciusacoelho.invoice_issuance_system.util.validation.Cep;
+import br.com.viniciusacoelho.invoice_issuance_system.util.validation.CEP;
 import br.com.viniciusacoelho.invoice_issuance_system.util.validation.Phone;
 
 import jakarta.validation.constraints.Email;
@@ -34,7 +34,7 @@ public record CustomerRequestDto(
         String cnpj,
 
         @NotBlank(message = "O CEP é obrigatório.")
-        @Cep(message = "O CEP deve ser válido.")
+        @CEP(message = "O CEP deve ser válido.")
         String cep
 
 ) {

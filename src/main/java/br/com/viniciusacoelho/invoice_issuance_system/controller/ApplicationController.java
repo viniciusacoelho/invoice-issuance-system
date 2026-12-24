@@ -5,7 +5,7 @@ import br.com.viniciusacoelho.invoice_issuance_system.dto.response.SessionRespon
 import br.com.viniciusacoelho.invoice_issuance_system.model.Address;
 import br.com.viniciusacoelho.invoice_issuance_system.service.AddressService;
 import br.com.viniciusacoelho.invoice_issuance_system.service.LoginService;
-import br.com.viniciusacoelho.invoice_issuance_system.util.validation.Cep;
+import br.com.viniciusacoelho.invoice_issuance_system.util.validation.CEP;
 
 import jakarta.validation.Valid;
 
@@ -48,7 +48,7 @@ public class ApplicationController {
 //    }
 
     @GetMapping("/addresses/{cep}")
-    public ResponseEntity<Address> findByCep(@Cep @PathVariable("cep") String cep) {
+    public ResponseEntity<Address> findByCep(@CEP @PathVariable("cep") String cep) {
         return ResponseEntity.ok(addressService.findByCep(cep));
     }
 
