@@ -53,7 +53,7 @@ public class InvoiceService {
             if (IdempotencyKeyService.isStatusProcessing(key.get().getStatus())) {
                 throw new OperationAlreadyInProgressException();
             } else if (IdempotencyKeyService.isStatusCompleted(key.get().getStatus())) {
-                return findById(key.get().getInvoiceId());
+                return key.get().getInvoice();
             }
         }
         IdempotencyKey keyReserved = idempotencyKeyService.reserve(idempotencyKey);
@@ -63,7 +63,7 @@ public class InvoiceService {
         invoice.setTotalQuantity(sumTotalProductQuantity(invoice.getInvoiceItems()));
         invoice.setTotalPrice(sumTotalPrice(invoice.getTotalPrice(), invoice.getInvoiceItems()));
         Invoice newInvoice = invoiceRepository.save(invoice);
-        idempotencyKeyService.update(keyReserved, invoice.getId());
+        idempotencyKeyService.update(keyReserved, invoice);
         return newInvoice;
     }
 

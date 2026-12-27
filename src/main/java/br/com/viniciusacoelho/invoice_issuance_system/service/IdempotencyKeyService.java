@@ -1,5 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
+import br.com.viniciusacoelho.invoice_issuance_system.model.Invoice;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.IdempotencyKeyStatus;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.OperationAlreadyInProgressException;
 import br.com.viniciusacoelho.invoice_issuance_system.model.IdempotencyKey;
@@ -23,9 +24,9 @@ public class IdempotencyKeyService {
         return idempotencyKeyRepository.save(idempotencyKey);
     }
 
-    public IdempotencyKey update(IdempotencyKey idempotencyKey, Long invoiceId) {
+    public IdempotencyKey update(IdempotencyKey idempotencyKey, Invoice invoice) {
         idempotencyKey.setStatus(IdempotencyKeyStatus.COMPLETED);
-        idempotencyKey.setInvoiceId(invoiceId);
+        idempotencyKey.setInvoice(invoice);
         idempotencyKey.setUpdatedAt(LocalDateTime.now());
         return idempotencyKeyRepository.save(idempotencyKey);
     }
