@@ -6,6 +6,8 @@ import br.com.viniciusacoelho.invoice_issuance_system.dto.response.CustomerRespo
 import br.com.viniciusacoelho.invoice_issuance_system.model.Customer;
 import br.com.viniciusacoelho.invoice_issuance_system.service.CustomerService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -29,7 +31,7 @@ public class CustomerController {
     private CustomerService customerService;
 
     @PostMapping
-    public ResponseEntity<Customer> create(@RequestBody CustomerRequestDto customerRequestDto) {
+    public ResponseEntity<Customer> create(@Valid @RequestBody CustomerRequestDto customerRequestDto) {
         Customer customer = customerService.create(customerRequestDto);
         URI uri = ServletUriComponentsBuilder
                 .fromCurrentRequest()
@@ -45,7 +47,7 @@ public class CustomerController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Customer> update(@PathVariable("id") Long id, @RequestBody CustomerUpdateRequestDto customerUpdateRequestDto) {
+    public ResponseEntity<Customer> update(@PathVariable("id") Long id, @Valid @RequestBody CustomerUpdateRequestDto customerUpdateRequestDto) {
         return ResponseEntity.ok(customerService.update(id, customerUpdateRequestDto));
     }
 
