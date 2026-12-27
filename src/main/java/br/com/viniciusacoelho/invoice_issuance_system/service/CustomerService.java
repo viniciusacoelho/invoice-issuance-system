@@ -61,7 +61,7 @@ public class CustomerService {
         customerRepository.deleteById(id);
     }
 
-    private Customer findById(Long id) {
+    protected Customer findById(Long id) {
         return customerRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Cliente"));
     }

@@ -57,7 +57,7 @@ public class UserService {
         userRepository.deleteById(id);
     }
 
-    private User findById(Long id) {
+    protected User findById(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Usuário"));
     }
