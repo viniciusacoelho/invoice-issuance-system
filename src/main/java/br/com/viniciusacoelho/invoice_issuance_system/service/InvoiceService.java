@@ -134,17 +134,17 @@ public class InvoiceService {
         bufferedWriter.close();
     }
 
-    public Invoice addProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
+    public InvoiceResponseDto addProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
         Invoice invoice = findById(invoiceId);
         validateStatus(invoice.getStatus(), "adicionar produtos");
         List<InvoiceItem> invoiceItems = invoiceItemService.create(invoice, invoiceRequestDto);
         invoice.setTotalQuantity(sumTotalProductQuantity(invoiceItems));
         invoice.setTotalPrice(sumTotalPrice(invoice.getTotalPrice(), invoiceItems));
         invoice.getInvoiceItems().addAll(invoiceItems);
-        return update(invoice);
+        return invoiceMapper.fromInvoiceToInvoiceResponseDto(update(invoice));
     }
 
-    public Invoice removeProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
+    public InvoiceResponseDto removeProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
         Invoice invoice = findById(invoiceId);
         validateStatus(invoice.getStatus(), "remover produtos");
         for (int i = 0; i < invoice.getInvoiceItems().size(); i++) {
@@ -156,7 +156,7 @@ public class InvoiceService {
                 invoiceItemService.remove(product.getId(), productQuantity, invoice.getInvoiceItems(), invoice.getInvoiceItems().get(i));
             }
         }
-        return update(invoice);
+        return invoiceMapper.fromInvoiceToInvoiceResponseDto(update(invoice));
     }
 
     private InvoiceResponseDto readById(Long id) {

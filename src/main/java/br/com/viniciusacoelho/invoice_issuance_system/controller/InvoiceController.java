@@ -2,7 +2,6 @@ package br.com.viniciusacoelho.invoice_issuance_system.controller;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceResponseDto;
-import br.com.viniciusacoelho.invoice_issuance_system.model.Invoice;
 import br.com.viniciusacoelho.invoice_issuance_system.service.InvoiceService;
 
 import jakarta.validation.Valid;
@@ -46,18 +45,13 @@ public class InvoiceController {
         return ResponseEntity.ok(invoiceService.read());
     }
 
-//    @PutMapping("/update/{id}")
-//    public ResponseEntity<Invoice> update(@PathVariable("id") Long id, @Valid @RequestBody InvoiceUpdateDTO invoiceUpdateDTO) {
-//        return ResponseEntity.ok(invoiceService.update(id, invoiceUpdateDTO));
-//    }
-
     @PutMapping("/{id}/add")
-    public ResponseEntity<Invoice> addProduct(@PathVariable("id") Long id, @Valid @RequestBody InvoiceRequestDto invoiceRequestDto) {
+    public ResponseEntity<InvoiceResponseDto> addProduct(@PathVariable("id") Long id, @Valid @RequestBody InvoiceRequestDto invoiceRequestDto) {
         return ResponseEntity.ok(invoiceService.addProduct(id, invoiceRequestDto));
     }
 
     @PutMapping("/{id}/remove")
-    public ResponseEntity<Invoice> removeProduct(@PathVariable("id") Long id, @Valid @RequestBody InvoiceRequestDto invoiceRequestDto) {
+    public ResponseEntity<InvoiceResponseDto> removeProduct(@PathVariable("id") Long id, @Valid @RequestBody InvoiceRequestDto invoiceRequestDto) {
         return ResponseEntity.ok(invoiceService.removeProduct(id, invoiceRequestDto));
     }
 
