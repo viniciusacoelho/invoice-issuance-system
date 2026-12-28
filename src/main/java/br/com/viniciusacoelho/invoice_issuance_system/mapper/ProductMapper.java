@@ -37,7 +37,7 @@ public class ProductMapper {
                 .description(product.getDescription())
                 .price(product.getPrice())
                 .stock(product.getStock())
-                .category(product.getCategory())
+                .category(product.getCategory().getDescription())
                 .createdAt(product.getCreatedAt())
                 .createdAt(product.getCreatedAt())
                 .build();

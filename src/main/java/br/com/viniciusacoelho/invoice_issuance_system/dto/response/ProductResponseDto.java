@@ -1,7 +1,5 @@
 package br.com.viniciusacoelho.invoice_issuance_system.dto.response;
 
-import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Category;
-
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import lombok.Builder;
@@ -22,7 +20,7 @@ public record ProductResponseDto(
 
         Integer stock,
 
-        Category category,
+        String category,
 
         @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
         LocalDateTime createdAt,
