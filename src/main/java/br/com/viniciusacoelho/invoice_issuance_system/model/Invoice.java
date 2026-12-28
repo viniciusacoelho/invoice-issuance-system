@@ -4,14 +4,18 @@ import br.com.viniciusacoelho.invoice_issuance_system.model.enums.InvoiceStatus;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.EnumType;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 import lombok.AllArgsConstructor;
@@ -42,14 +46,15 @@ public class Invoice {
     @Enumerated(value = EnumType.STRING)
     private InvoiceStatus status;
 
-    @Column(nullable = false)
-    private Long userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
 
-    // TODO: Check why it isn't working (it is adding the product_id to the products, not to the invoices).
-//    @OneToMany(cascade = CascadeType.ALL)
-//    @JoinColumn(name = "product_id")
-    @Column(nullable = false)
-    @ManyToMany
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @OneToMany(mappedBy = "invoice", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<InvoiceItem> invoiceItems;
 
     @Column(nullable = false)
@@ -57,9 +62,6 @@ public class Invoice {
 
     @Column(nullable = false)
     private int totalQuantity;
-
-    @Column(nullable = false)
-    private Long customerId;
 
     @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
     private LocalDateTime issuedAt;

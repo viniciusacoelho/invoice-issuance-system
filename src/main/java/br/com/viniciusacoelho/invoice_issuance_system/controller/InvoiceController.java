@@ -31,12 +31,12 @@ public class InvoiceController {
     private InvoiceService invoiceService;
 
     @PostMapping
-    public ResponseEntity<Invoice> create(@Valid @RequestBody InvoiceRequestDto invoiceRequestDto, @RequestHeader("Idempotency-Key") String idempotencyKey) {
-        Invoice invoice = invoiceService.create(invoiceRequestDto, idempotencyKey);
+    public ResponseEntity<InvoiceResponseDto> create(@Valid @RequestBody InvoiceRequestDto invoiceRequestDto, @RequestHeader("Idempotency-Key") String idempotencyKey) {
+        InvoiceResponseDto invoice = invoiceService.create(invoiceRequestDto, idempotencyKey);
         URI uri = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(invoice.getId())
+                .buildAndExpand(invoice.id())
                 .toUri();
         return ResponseEntity.created(uri).body(invoice);
     }

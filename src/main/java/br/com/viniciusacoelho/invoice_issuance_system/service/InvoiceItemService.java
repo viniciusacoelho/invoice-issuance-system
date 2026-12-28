@@ -1,9 +1,10 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDto;
-import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceItemResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.mapper.InvoiceItemMapper;
+import br.com.viniciusacoelho.invoice_issuance_system.model.Invoice;
 import br.com.viniciusacoelho.invoice_issuance_system.model.InvoiceItem;
+import br.com.viniciusacoelho.invoice_issuance_system.model.Product;
 import br.com.viniciusacoelho.invoice_issuance_system.repository.InvoiceItemRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,17 +27,18 @@ public class InvoiceItemService {
     private ProductService productService;
 
     @Transactional
-    public List<InvoiceItem> create(Long invoiceId, InvoiceRequestDto invoiceRequestDTO) {
+    public List<InvoiceItem> create(Invoice invoice, InvoiceRequestDto invoiceRequestDto) {
         List<InvoiceItem> invoiceItems = new ArrayList<>();
-        for (int i = 0; i < invoiceRequestDTO.invoiceItemsRequestDto().size(); i++) {
-            InvoiceItem invoiceItem = invoiceItemMapper.fromInvoiceItemRequestDtoToEntity(invoiceRequestDTO.invoiceItemsRequestDto().get(i), invoiceId);
-            add(invoiceItem.getProductId(), invoiceItem.getProductQuantity(), invoiceItems, invoiceItem);
+        for (int i = 0; i < invoiceRequestDto.invoiceItemsRequestDto().size(); i++) {
+            Product product = productService.findById(invoiceRequestDto.invoiceItemsRequestDto().get(i).productId());
+            InvoiceItem invoiceItem = invoiceItemMapper.fromInvoiceItemRequestDtoToEntity(invoiceRequestDto.invoiceItemsRequestDto().get(i), invoice, product);
+            add(invoiceItem.getProduct().getId(), invoiceItem.getProductQuantity(), invoiceItems, invoiceItem);
         }
-        return invoiceItemRepository.saveAll(invoiceItems);
+        return invoiceItems;
     }
 
-    public List<InvoiceItemResponseDto> findAllByInvoiceId(Long id) {
-        return invoiceItemRepository.findAllByInvoiceId(id);
+    public void save(List<InvoiceItem> invoiceItems) {
+        invoiceItemRepository.saveAll(invoiceItems);
     }
 
     public void add(Long productId, Integer productQuantity, List<InvoiceItem> invoiceItems, InvoiceItem invoiceItem) {
