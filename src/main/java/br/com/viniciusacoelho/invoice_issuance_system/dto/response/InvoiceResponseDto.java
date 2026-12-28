@@ -4,46 +4,38 @@ import br.com.viniciusacoelho.invoice_issuance_system.model.enums.InvoiceStatus;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
-import lombok.Data;
+import lombok.Builder;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
-@Data
-public class InvoiceResponseDto {
+@Builder
+public record InvoiceResponseDto(
 
-    private Long id;
+        Long id,
 
-    private InvoiceStatus status;
+        InvoiceStatus status,
 
-    private String customerName;
+        String customerName,
 
-    private List<InvoiceItemResponseDto> invoiceItemsResponseDto;
+        String userName,
 
-    private BigDecimal totalPrice;
+        List<InvoiceItemResponseDto> invoiceItems,
 
-    private int totalQuantity;
+        BigDecimal totalPrice,
 
-    private String userName;
+        int totalQuantity,
 
-    @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
-    private LocalDateTime issuedAt;
+        @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
+        LocalDateTime issuedAt,
 
-    @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
-    private LocalDateTime createdAt;
+        @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
+        LocalDateTime createdAt,
 
-    public InvoiceResponseDto(Long id, InvoiceStatus status, String customerName, BigDecimal totalPrice, int totalQuantity, @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss") LocalDateTime issuedAt, @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss") LocalDateTime createdAt, String userName) {
-        this.id = id;
-        this.status = status;
-        this.customerName = customerName;
-        this.invoiceItemsResponseDto = new ArrayList<>();
-        this.totalPrice = totalPrice;
-        this.totalQuantity = totalQuantity;
-        this.issuedAt = issuedAt;
-        this.createdAt = createdAt;
-        this.userName = userName;
-    }
+        @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
+        LocalDateTime updatedAt
+
+) {
 
 }
