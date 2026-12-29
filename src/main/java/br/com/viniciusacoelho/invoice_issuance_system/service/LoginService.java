@@ -29,9 +29,8 @@ public class LoginService {
     @Autowired
     private JwtConfig jwtConfig;
 
-    // TODO: Consume control (how many times the user can make login in the system)
     public SessionResponseDto login(LoginRequestDto loginRequestDto) {
-        Optional<User> user = Optional.ofNullable(userService.findByUsername(loginRequestDto.username()));
+        Optional<User> user = userService.findByUsernameLogin(loginRequestDto.username());
         if (user.isPresent() && isPasswordMatches(loginRequestDto.password(), user.get().getPassword())) {
             return session(user.get());
         }

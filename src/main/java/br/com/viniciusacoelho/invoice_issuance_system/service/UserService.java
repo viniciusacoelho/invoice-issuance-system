@@ -78,6 +78,10 @@ public class UserService {
                 .orElseThrow(() -> new NotFoundException("Usuário")));
     }
 
+    public Optional<User> findByUsernameLogin(String username) {
+        return userRepository.findByUsername(username);
+    }
+
     private void existsByEmail(String email) {
         if (userRepository.existsByEmail(email)) {
             throw new AlreadyExistsException("E-mail");
