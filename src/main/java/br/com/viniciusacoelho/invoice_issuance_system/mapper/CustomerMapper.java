@@ -30,7 +30,7 @@ public class CustomerMapper {
                 .toList();
     }
 
-    private CustomerResponseDto fromCustomerToCustomerResponseDto(Customer customer) {
+    public CustomerResponseDto fromCustomerToCustomerResponseDto(Customer customer) {
         return CustomerResponseDto.builder()
                 .id(customer.getId())
                 .name(customer.getName())

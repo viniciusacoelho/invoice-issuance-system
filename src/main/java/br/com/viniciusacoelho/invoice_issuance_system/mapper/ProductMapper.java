@@ -30,7 +30,7 @@ public class ProductMapper {
                 .toList();
     }
 
-    private ProductResponseDto fromProductToProductResponseDto(Product product) {
+    public ProductResponseDto fromProductToProductResponseDto(Product product) {
         return ProductResponseDto.builder()
                 .id(product.getId())
                 .name(product.getName())

@@ -21,8 +21,8 @@ public class UserMapper {
                 .username(userRequestDto.username().toLowerCase().trim())
                 .birthDate(userRequestDto.birthDate())
                 .createdAt(LocalDateTime.now())
-//                .roles(List.of(Role.USER))
-                .roles(List.of(Role.ADMIN))
+                .roles(List.of(Role.USER))
+//                .roles(List.of(Role.ADMIN))
                 .build();
     }
 
@@ -32,7 +32,7 @@ public class UserMapper {
                 .toList();
     }
 
-    private UserResponseDto fromUserToUserResponseDto(User user) {
+    public UserResponseDto fromUserToUserResponseDto(User user) {
         return UserResponseDto.builder()
                 .id(user.getId())
                 .name(user.getName())
