@@ -26,13 +26,13 @@ public class CustomerService {
     @Autowired
     private AddressService addressService;
 
-    public Customer create(CustomerRequestDto customerRequestDto) {
+    public CustomerResponseDto create(CustomerRequestDto customerRequestDto) {
         existsByEmail(customerRequestDto.email());
         existsByCpf(customerRequestDto.cpf());
         existsByCnpj(customerRequestDto.cnpj());
         Customer customer = customerMapper.fromCustomerRequestDtoToEntity(customerRequestDto);
         customer.setAddress(addressService.findByCep(customerRequestDto.cep()));
-        return customerRepository.save(customer);
+        return customerMapper.fromCustomerToCustomerResponseDto(customerRepository.save(customer));
     }
 
     public List<CustomerResponseDto> read() {
@@ -40,7 +40,7 @@ public class CustomerService {
         return customerMapper.fromCustomerToCustomerResponseDto(customerRepository.findAll());
     }
 
-    public Customer update(Long id, CustomerUpdateRequestDto customerUpdateRequestDto) {
+    public CustomerResponseDto update(Long id, CustomerUpdateRequestDto customerUpdateRequestDto) {
         Customer customer = findById(id);
         if (!customer.getEmail().equalsIgnoreCase(customerUpdateRequestDto.email())) {
             existsByEmail(customerUpdateRequestDto.email());
@@ -53,7 +53,7 @@ public class CustomerService {
         }
         Customer customerUpdated = customerMapper.fromCustomerUpdateRequestDtoToEntity(customerUpdateRequestDto, customer);
         customerUpdated.setAddress(addressService.findByCep(customerUpdateRequestDto.cep()));
-        return customerRepository.save(customer);
+        return customerMapper.fromCustomerToCustomerResponseDto(customerRepository.save(customer));
     }
 
     public void delete(Long id) {

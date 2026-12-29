@@ -3,7 +3,6 @@ package br.com.viniciusacoelho.invoice_issuance_system.controller;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.ProductUpdateRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.ProductResponseDto;
-import br.com.viniciusacoelho.invoice_issuance_system.model.Product;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.Category;
 import br.com.viniciusacoelho.invoice_issuance_system.service.ProductService;
 
@@ -32,12 +31,12 @@ public class ProductController {
     private ProductService productService;
 
     @PostMapping
-    public ResponseEntity<Product> create(@Valid @RequestBody ProductRequestDto productRequestDto) {
-        Product product = productService.create(productRequestDto);
+    public ResponseEntity<ProductResponseDto> create(@Valid @RequestBody ProductRequestDto productRequestDto) {
+        ProductResponseDto product = productService.create(productRequestDto);
         URI uri = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(product.getId())
+                .buildAndExpand(product.id())
                 .toUri();
         return ResponseEntity.created(uri).body(product);
     }
@@ -48,7 +47,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Product> update(@PathVariable("id") Long id, @Valid @RequestBody ProductUpdateRequestDto productUpdateRequestDto) {
+    public ResponseEntity<ProductResponseDto> update(@PathVariable("id") Long id, @Valid @RequestBody ProductUpdateRequestDto productUpdateRequestDto) {
         return ResponseEntity.ok(productService.update(id, productUpdateRequestDto));
     }
 
@@ -59,52 +58,52 @@ public class ProductController {
     }
 
     @GetMapping("/filter/name={name}")
-    public ResponseEntity<List<Product>> filterByName(@PathVariable("name") String name) {
+    public ResponseEntity<List<ProductResponseDto>> filterByName(@PathVariable("name") String name) {
         return ResponseEntity.ok(productService.findByName(name));
     }
 
     @GetMapping("/filter/category={category}")
-    public ResponseEntity<List<Product>> filterByCategory(@PathVariable("category") Category category) {
+    public ResponseEntity<List<ProductResponseDto>> filterByCategory(@PathVariable("category") Category category) {
         return ResponseEntity.ok(productService.filterByCategory(category));
     }
 
     @GetMapping("/filter/name={name}/priceAsc")
-    public ResponseEntity<List<Product>> filterNameByPriceAsc(@PathVariable("name") String name) {
+    public ResponseEntity<List<ProductResponseDto>> filterNameByPriceAsc(@PathVariable("name") String name) {
         return ResponseEntity.ok(productService.filterNameByPriceAsc(name));
     }
 
     @GetMapping("/filter/name={name}/priceDesc")
-    public ResponseEntity<List<Product>> filterNameByPriceDesc(@PathVariable("name") String name) {
+    public ResponseEntity<List<ProductResponseDto>> filterNameByPriceDesc(@PathVariable("name") String name) {
         return ResponseEntity.ok(productService.filterNameByPriceDesc(name));
     }
 
     @GetMapping("/filter/name={name}/stockAsc")
-    public ResponseEntity<List<Product>> filterNameByStockAsc(@PathVariable("name") String name) {
+    public ResponseEntity<List<ProductResponseDto>> filterNameByStockAsc(@PathVariable("name") String name) {
         return ResponseEntity.ok(productService.filterNameByStockAsc(name));
     }
 
     @GetMapping("/filter/name={name}/stockDesc")
-    public ResponseEntity<List<Product>> filterNameByStockDesc(@PathVariable("name") String name) {
+    public ResponseEntity<List<ProductResponseDto>> filterNameByStockDesc(@PathVariable("name") String name) {
         return ResponseEntity.ok(productService.filterNameByStockDesc(name));
     }
 
     @GetMapping("/filter/category={category}/priceAsc")
-    public ResponseEntity<List<Product>> filterCategoryByPriceAsc(@PathVariable("category") String category) {
+    public ResponseEntity<List<ProductResponseDto>> filterCategoryByPriceAsc(@PathVariable("category") String category) {
         return ResponseEntity.ok(productService.filterCategoryByPriceAsc(category));
     }
 
     @GetMapping("/filter/category={category}/priceDesc")
-    public ResponseEntity<List<Product>> filterCategoryByPriceDesc(@PathVariable("category") String category) {
+    public ResponseEntity<List<ProductResponseDto>> filterCategoryByPriceDesc(@PathVariable("category") String category) {
         return ResponseEntity.ok(productService.filterCategoryByPriceDesc(category));
     }
 
     @GetMapping("/filter/category={category}/stockAsc")
-    public ResponseEntity<List<Product>> filterCategoryByStockAsc(@PathVariable("category") String category) {
+    public ResponseEntity<List<ProductResponseDto>> filterCategoryByStockAsc(@PathVariable("category") String category) {
         return ResponseEntity.ok(productService.filterCategoryByStockAsc(category));
     }
 
     @GetMapping("/filter/category={category}/stockDesc")
-    public ResponseEntity<List<Product>> filterCategoryByStockDesc(@PathVariable("category") String category) {
+    public ResponseEntity<List<ProductResponseDto>> filterCategoryByStockDesc(@PathVariable("category") String category) {
         return ResponseEntity.ok(productService.filterCategoryByStockDesc(category));
     }
 

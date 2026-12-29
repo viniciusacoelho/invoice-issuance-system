@@ -25,10 +25,10 @@ public class ProductService {
     @Autowired
     private ProductMapper productMapper;
 
-    public Product create(ProductRequestDto productRequestDto) {
+    public ProductResponseDto create(ProductRequestDto productRequestDto) {
         Product product = productMapper.fromProductRequestDtoToEntity(productRequestDto);
         product.setCode(createCode());
-        return productRepository.save(product);
+        return productMapper.fromProductToProductResponseDto(productRepository.save(product));
     }
 
     public List<ProductResponseDto> read() {
@@ -36,10 +36,10 @@ public class ProductService {
         return productMapper.fromProductToProductResponseDto(productRepository.findAll());
     }
 
-    public Product update(Long id, ProductUpdateRequestDto productUpdateRequestDto) {
+    public ProductResponseDto update(Long id, ProductUpdateRequestDto productUpdateRequestDto) {
         Product product = findById(id);
         Product productUpdated = productMapper.fromProductUpdateRequestDtoToEntity(productUpdateRequestDto, product);
-        return productRepository.save(productUpdated);
+        return productMapper.fromProductToProductResponseDto(productRepository.save(productUpdated));
     }
 
     public void delete(Long id) {
@@ -47,64 +47,59 @@ public class ProductService {
         productRepository.deleteById(id);
     }
 
-    public List<Product> findByName(String name) {
+    public List<ProductResponseDto> findByName(String name) {
         List<Product> products = productRepository.findByNameContaining(name);
-        hasProducts(products);
-        return products;
+        return getProductResponseDto(products);
     }
 
-    public List<Product> filterByCategory(Category category) {
+    public List<ProductResponseDto> filterByCategory(Category category) {
         List<Product> products = productRepository.findByCategory(category);
-        hasProducts(products);
-        return products;
+        return getProductResponseDto(products);
     }
 
-    public List<Product> filterNameByPriceAsc(String name) {
+    public List<ProductResponseDto> filterNameByPriceAsc(String name) {
         List<Product> products = productRepository.findByNameContainingOrderByPriceAsc(name);
-        hasProducts(products);
-        return products;
+        return getProductResponseDto(products);
     }
 
-    public List<Product> filterNameByPriceDesc(String name) {
+    public List<ProductResponseDto> filterNameByPriceDesc(String name) {
         List<Product> products = productRepository.findByNameContainingOrderByPriceDesc(name);
-        hasProducts(products);
-        return products;
+        return getProductResponseDto(products);
     }
 
-    public List<Product> filterNameByStockAsc(String name) {
+    public List<ProductResponseDto> filterNameByStockAsc(String name) {
         List<Product> products = productRepository.findByNameContainingOrderByStockAsc(name);
-        hasProducts(products);
-        return products;
+        return getProductResponseDto(products);
     }
 
-    public List<Product> filterNameByStockDesc(String name) {
+    public List<ProductResponseDto> filterNameByStockDesc(String name) {
         List<Product> products = productRepository.findByNameContainingOrderByStockDesc(name);
-        hasProducts(products);
-        return products;
+        return getProductResponseDto(products);
     }
 
-    public List<Product> filterCategoryByPriceAsc(String category) {
+    public List<ProductResponseDto> filterCategoryByPriceAsc(String category) {
         List<Product> products = productRepository.findByCategoryContainingOrderByPriceAsc(category);
-        hasProducts(products);
-        return products;
+        return getProductResponseDto(products);
     }
 
-    public List<Product> filterCategoryByPriceDesc(String category) {
+    public List<ProductResponseDto> filterCategoryByPriceDesc(String category) {
         List<Product> products = productRepository.findByCategoryContainingOrderByPriceDesc(category);
-        hasProducts(products);
-        return products;
+        return getProductResponseDto(products);
     }
 
-    public List<Product> filterCategoryByStockAsc(String category) {
+    public List<ProductResponseDto> filterCategoryByStockAsc(String category) {
         List<Product> products = productRepository.findByCategoryContainingOrderByStockAsc(category);
-        hasProducts(products);
-        return products;
+        return getProductResponseDto(products);
     }
 
-    public List<Product> filterCategoryByStockDesc(String category) {
+    public List<ProductResponseDto> filterCategoryByStockDesc(String category) {
         List<Product> products = productRepository.findByCategoryContainingOrderByStockDesc(category);
+        return getProductResponseDto(products);
+    }
+
+    private List<ProductResponseDto> getProductResponseDto(List<Product> products) {
         hasProducts(products);
-        return products;
+        return productMapper.fromProductToProductResponseDto(products);
     }
 
     public Product findById(Long id) {

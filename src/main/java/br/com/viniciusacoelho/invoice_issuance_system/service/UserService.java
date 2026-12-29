@@ -14,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -27,12 +28,12 @@ public class UserService {
     @Autowired
     private PasswordEncoder encoder;
 
-    public User create(UserRequestDto userRequestDto) {
+    public UserResponseDto create(UserRequestDto userRequestDto) {
         existsByEmail(userRequestDto.email());
         existsByUsername(userRequestDto.username());
         User user = userMapper.fromUserRequestDtoToEntity(userRequestDto);
         user.setPassword(encrypt(userRequestDto.password().trim()));
-        return userRepository.save(user);
+        return userMapper.fromUserToUserResponseDto(userRepository.save(user));
     }
 
     public List<UserResponseDto> read() {
@@ -40,7 +41,7 @@ public class UserService {
         return userMapper.fromUserToUserResponseDto(userRepository.findAll());
     }
 
-    public User update(Long id, UserUpdateRequestDto userUpdateRequestDto) {
+    public UserResponseDto update(Long id, UserUpdateRequestDto userUpdateRequestDto) {
         User user = findById(id);
         if (!userUpdateRequestDto.email().equalsIgnoreCase(user.getEmail())) {
             existsByEmail(userUpdateRequestDto.email());
@@ -49,7 +50,7 @@ public class UserService {
             existsByUsername(userUpdateRequestDto.username());
         }
         User userUpdated = userMapper.fromUserUpdateRequestDtoToEntity(userUpdateRequestDto, user);
-        return userRepository.save(userUpdated);
+        return userMapper.fromUserToUserResponseDto(userRepository.save(userUpdated));
     }
 
     public void delete(Long id) {
@@ -62,19 +63,19 @@ public class UserService {
                 .orElseThrow(() -> new NotFoundException("Usuário"));
     }
 
-    public List<User> findByName(String name) {
-        return userRepository.findByNameContaining(name)
-                .orElseThrow(() -> new NotFoundException("Usuário"));
+    public List<UserResponseDto> findByName(String name) {
+        return userMapper.fromUserToUserResponseDto(userRepository.findByNameContaining(name)
+                .orElseThrow(() -> new NotFoundException("Usuário")));
     }
 
-    private User findByEmail(String email) {
-        return userRepository.findByEmail(email)
-                .orElseThrow(() -> new NotFoundException("E-mail"));
+    public UserResponseDto findByEmail(String email) {
+        return userMapper.fromUserToUserResponseDto(userRepository.findByEmail(email)
+                .orElseThrow(() -> new NotFoundException("E-mail")));
     }
 
-    public User findByUsername(String username) {
-        return userRepository.findByUsername(username)
-                .orElseThrow(() -> new NotFoundException("Usuário"));
+    public UserResponseDto findByUsername(String username) {
+        return userMapper.fromUserToUserResponseDto(userRepository.findByUsername(username)
+                .orElseThrow(() -> new NotFoundException("Usuário")));
     }
 
     private void existsByEmail(String email) {

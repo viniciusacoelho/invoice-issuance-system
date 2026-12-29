@@ -3,7 +3,6 @@ package br.com.viniciusacoelho.invoice_issuance_system.controller;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.UserUpdateRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.UserResponseDto;
-import br.com.viniciusacoelho.invoice_issuance_system.model.User;
 import br.com.viniciusacoelho.invoice_issuance_system.service.UserService;
 
 import jakarta.validation.Valid;
@@ -31,12 +30,12 @@ public class UserController {
     private UserService userService;
 
     @PostMapping
-    public ResponseEntity<User> create(@Valid @RequestBody UserRequestDto userRequestDto) {
-        User user = userService.create(userRequestDto);
+    public ResponseEntity<UserResponseDto> create(@Valid @RequestBody UserRequestDto userRequestDto) {
+        UserResponseDto user = userService.create(userRequestDto);
         URI uri = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(user.getId())
+                .buildAndExpand(user.id())
                 .toUri();
         return ResponseEntity.created(uri).body(user);
     }
@@ -47,7 +46,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<User> update(@PathVariable("id") Long id, @Valid @RequestBody UserUpdateRequestDto userUpdateRequestDto) {
+    public ResponseEntity<UserResponseDto> update(@PathVariable("id") Long id, @Valid @RequestBody UserUpdateRequestDto userUpdateRequestDto) {
         return ResponseEntity.ok(userService.update(id, userUpdateRequestDto));
     }
 
@@ -57,14 +56,19 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/{username}")
-    public ResponseEntity<User> findUsername(@PathVariable("username") String username) {
-        return ResponseEntity.ok(userService.findByUsername(username));
+    @GetMapping("/find/name={name}")
+    public ResponseEntity<List<UserResponseDto>> findByName(@PathVariable("name") String name) {
+        return ResponseEntity.ok(userService.findByName(name));
     }
 
-    @GetMapping("/find/{name}")
-    public ResponseEntity<List<User>> findUser(@PathVariable("name") String name) {
-        return ResponseEntity.ok(userService.findByName(name));
+    @GetMapping("/find/email={email}")
+    public ResponseEntity<UserResponseDto> findByEmail(@PathVariable("email") String email) {
+        return ResponseEntity.ok(userService.findByEmail(email));
+    }
+
+    @GetMapping("/find/username={username}")
+    public ResponseEntity<UserResponseDto> findByUsername(@PathVariable("username") String username) {
+        return ResponseEntity.ok(userService.findByUsername(username));
     }
 
 }

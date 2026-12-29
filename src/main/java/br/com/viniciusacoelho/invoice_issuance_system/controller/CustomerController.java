@@ -3,7 +3,6 @@ package br.com.viniciusacoelho.invoice_issuance_system.controller;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.CustomerUpdateRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.CustomerResponseDto;
-import br.com.viniciusacoelho.invoice_issuance_system.model.Customer;
 import br.com.viniciusacoelho.invoice_issuance_system.service.CustomerService;
 
 import jakarta.validation.Valid;
@@ -31,12 +30,12 @@ public class CustomerController {
     private CustomerService customerService;
 
     @PostMapping
-    public ResponseEntity<Customer> create(@Valid @RequestBody CustomerRequestDto customerRequestDto) {
-        Customer customer = customerService.create(customerRequestDto);
+    public ResponseEntity<CustomerResponseDto> create(@Valid @RequestBody CustomerRequestDto customerRequestDto) {
+        CustomerResponseDto customer = customerService.create(customerRequestDto);
         URI uri = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(customer.getId())
+                .buildAndExpand(customer.id())
                 .toUri();
         return ResponseEntity.created(uri).body(customer);
     }
@@ -47,7 +46,7 @@ public class CustomerController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Customer> update(@PathVariable("id") Long id, @Valid @RequestBody CustomerUpdateRequestDto customerUpdateRequestDto) {
+    public ResponseEntity<CustomerResponseDto> update(@PathVariable("id") Long id, @Valid @RequestBody CustomerUpdateRequestDto customerUpdateRequestDto) {
         return ResponseEntity.ok(customerService.update(id, customerUpdateRequestDto));
     }
 
