@@ -155,22 +155,9 @@ public class ProductService {
         return quantity > 0 && quantity <= stock;
     }
 
-    // TODO: Make it more clean
     private String createCode() {
         long id = productRepository.count() + 1;
-        if (id < 10) {
-            return "00000" + id;
-        } else if (id < 100) {
-            return "0000" + id;
-        } else if (id < 1000) {
-            return "000" + id;
-        } else if (id < 10000) {
-            return "00" + id;
-        } else if (id < 100000) {
-            return "0" + id;
-        } else {
-            return "" + id;
-        }
+        return String.format("%06d", id);
     }
 
 }
