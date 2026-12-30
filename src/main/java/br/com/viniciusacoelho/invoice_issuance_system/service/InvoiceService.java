@@ -138,7 +138,7 @@ public class InvoiceService {
         Invoice invoice = findById(invoiceId);
         validateStatus(invoice.getStatus(), "adicionar produtos");
         List<InvoiceItem> invoiceItems = invoiceItemService.create(invoice, invoiceRequestDto);
-        invoice.setTotalQuantity(sumTotalProductQuantity(invoiceItems));
+        invoice.setTotalQuantity(invoice.getTotalQuantity() + sumTotalProductQuantity(invoiceItems));
         invoice.setTotalPrice(sumTotalPrice(invoice.getTotalPrice(), invoiceItems));
         invoice.getInvoiceItems().addAll(invoiceItems);
         return invoiceMapper.fromInvoiceToInvoiceResponseDto(update(invoice));
