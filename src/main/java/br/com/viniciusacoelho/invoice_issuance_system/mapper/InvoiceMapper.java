@@ -47,6 +47,7 @@ public class InvoiceMapper {
                 .userName(invoice.getUser().getName())
                 .issuedAt(invoice.getIssuedAt())
                 .createdAt(invoice.getCreatedAt())
+                .updatedAt(invoice.getUpdatedAt())
                 .build();
     }
 
