@@ -56,17 +56,17 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/find/name={name}")
+    @GetMapping("/search/name={name}")
     public ResponseEntity<List<UserResponseDto>> findByName(@PathVariable("name") String name) {
         return ResponseEntity.ok(userService.findByName(name));
     }
 
-    @GetMapping("/find/email={email}")
+    @GetMapping("/search/email={email}")
     public ResponseEntity<UserResponseDto> findByEmail(@PathVariable("email") String email) {
         return ResponseEntity.ok(userService.findByEmail(email));
     }
 
-    @GetMapping("/find/username={username}")
+    @GetMapping("/search/username={username}")
     public ResponseEntity<UserResponseDto> findByUsername(@PathVariable("username") String username) {
         return ResponseEntity.ok(userService.findByUsername(username));
     }
