@@ -38,14 +38,8 @@ public class ApplicationController {
 
     @PostMapping("/login")
     public ResponseEntity<SessionResponseDto> login(@Valid @RequestBody LoginRequestDto loginRequestDto) {
-        return ResponseEntity.accepted().body(loginService.login(loginRequestDto));
+        return ResponseEntity.ok().body(loginService.login(loginRequestDto));
     }
-
-// TODO:
-//    @PostMapping("/logout")
-//    public ResponseEntity<User> logout(@Valid @RequestBody LogoutDto logoutDto) {
-//        return ResponseEntity.accepted().body(userService.logout(logoutDto));
-//    }
 
     @GetMapping("/addresses/{cep}")
     public ResponseEntity<Address> findByCep(@CEP @PathVariable("cep") String cep) {
