@@ -38,7 +38,7 @@ public class ApplicationController {
 
     @PostMapping("/login")
     public ResponseEntity<SessionResponseDto> login(@Valid @RequestBody LoginRequestDto loginRequestDto) {
-        return ResponseEntity.ok().body(loginService.login(loginRequestDto));
+        return ResponseEntity.ok(loginService.login(loginRequestDto));
     }
 
     @GetMapping("/addresses/{cep}")
