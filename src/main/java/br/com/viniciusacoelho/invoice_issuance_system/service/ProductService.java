@@ -152,7 +152,7 @@ public class ProductService {
     }
 
     private static boolean isStockValid(Integer stock, Integer quantity) {
-        return quantity > 0 && quantity <= stock;
+        return stock >= quantity;
     }
 
     private String createCode() {
