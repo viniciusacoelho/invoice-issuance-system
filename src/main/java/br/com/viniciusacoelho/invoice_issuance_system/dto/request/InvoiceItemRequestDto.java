@@ -8,7 +8,6 @@ public record InvoiceItemRequestDto(
         @NotNull(message = "O produto é obrigatório.")
         Long productId,
 
-        @NotNull(message = "A quantidade do produto é obrigatória.")
         @Positive(message = "A quantidade do produto deve ser maior que zero.")
         int productQuantity
 
