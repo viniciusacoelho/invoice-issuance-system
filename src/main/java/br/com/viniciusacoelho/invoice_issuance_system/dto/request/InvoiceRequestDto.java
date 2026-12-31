@@ -1,5 +1,6 @@
 package br.com.viniciusacoelho.invoice_issuance_system.dto.request;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
