@@ -14,6 +14,7 @@ public record InvoiceRequestDto(
         @NotNull(message = "O cliente é obrigatório.")
         Long customerId,
 
+        @Valid
         @NotEmpty(message = "O produto é obrigatório.")
         List<InvoiceItemRequestDto> invoiceItemsRequestDto
 
