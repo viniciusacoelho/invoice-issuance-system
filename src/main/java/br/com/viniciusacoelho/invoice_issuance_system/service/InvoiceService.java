@@ -1,13 +1,13 @@
 package br.com.viniciusacoelho.invoice_issuance_system.service;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.RemoveInvoiceItemRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.mapper.InvoiceMapper;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Customer;
 import br.com.viniciusacoelho.invoice_issuance_system.model.IdempotencyKey;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Invoice;
 import br.com.viniciusacoelho.invoice_issuance_system.model.InvoiceItem;
-import br.com.viniciusacoelho.invoice_issuance_system.model.Product;
 import br.com.viniciusacoelho.invoice_issuance_system.model.User;
 import br.com.viniciusacoelho.invoice_issuance_system.model.enums.InvoiceStatus;
 import br.com.viniciusacoelho.invoice_issuance_system.exception.InvoiceCannotBeIssuedException;
@@ -144,17 +144,16 @@ public class InvoiceService {
         return invoiceMapper.fromInvoiceToInvoiceResponseDto(update(invoice));
     }
 
-    public InvoiceResponseDto removeProduct(Long invoiceId, InvoiceRequestDto invoiceRequestDto) {
+    public InvoiceResponseDto removeProduct(Long invoiceId, List<RemoveInvoiceItemRequestDto> removeInvoiceItemRequestDto) {
         Invoice invoice = findById(invoiceId);
         validateStatus(invoice.getStatus(), "remover produtos");
-        for (int i = 0; i < invoice.getInvoiceItems().size(); i++) {
-            Product product = productService.findById(invoiceRequestDto.invoiceItemsRequestDto().get(i).productId());
-            int productQuantity = invoiceRequestDto.invoiceItemsRequestDto().get(i).productQuantity();
-            if (product.getId().equals(invoice.getInvoiceItems().get(i).getProduct().getId())) {
-                invoice.setTotalQuantity(subtractTotalProductQuantity(invoice.getTotalQuantity(), productQuantity));
-                invoice.setTotalPrice(subtractTotalPrice(invoice.getTotalPrice(), product.getPrice(), productQuantity));
-                invoiceItemService.remove(product.getId(), productQuantity, invoice.getInvoiceItems(), invoice.getInvoiceItems().get(i));
-            }
+        for (RemoveInvoiceItemRequestDto invoiceItemRequestDto : removeInvoiceItemRequestDto) {
+            InvoiceItem invoiceItem = invoiceItemService.findById(invoiceItemRequestDto.invoiceItemId());
+            InvoiceItemService.validateProductQuantity(invoiceItem.getProductQuantity(), invoiceItem.getProductQuantity());
+            invoice.setTotalQuantity(subtractTotalProductQuantity(invoice.getTotalQuantity(), invoiceItemRequestDto.productQuantity()));
+            invoice.setTotalPrice(subtractTotalPrice(invoice.getTotalPrice(), invoiceItem.getProduct().getPrice(), invoiceItemRequestDto.productQuantity()));
+            invoiceItemService.remove(invoice.getInvoiceItems(), invoiceItem, invoiceItemRequestDto.productQuantity());
+            productService.addStock(invoiceItem.getProduct().getId(), invoiceItem.getProductQuantity());
         }
         return invoiceMapper.fromInvoiceToInvoiceResponseDto(update(invoice));
     }

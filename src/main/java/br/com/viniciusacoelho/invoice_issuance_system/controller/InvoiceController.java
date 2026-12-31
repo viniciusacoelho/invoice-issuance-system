@@ -1,6 +1,7 @@
 package br.com.viniciusacoelho.invoice_issuance_system.controller;
 
 import br.com.viniciusacoelho.invoice_issuance_system.dto.request.InvoiceRequestDto;
+import br.com.viniciusacoelho.invoice_issuance_system.dto.request.RemoveInvoiceItemRequestDto;
 import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceResponseDto;
 import br.com.viniciusacoelho.invoice_issuance_system.service.InvoiceService;
 
@@ -51,8 +52,8 @@ public class InvoiceController {
     }
 
     @PutMapping("/{id}/remove")
-    public ResponseEntity<InvoiceResponseDto> removeProduct(@PathVariable("id") Long id, @Valid @RequestBody InvoiceRequestDto invoiceRequestDto) {
-        return ResponseEntity.ok(invoiceService.removeProduct(id, invoiceRequestDto));
+    public ResponseEntity<InvoiceResponseDto> removeProduct(@PathVariable("id") Long id, @Valid @RequestBody List<RemoveInvoiceItemRequestDto> removeInvoiceItemRequestDto) {
+        return ResponseEntity.ok(invoiceService.removeProduct(id, removeInvoiceItemRequestDto));
     }
 
     @DeleteMapping("/{id}")
