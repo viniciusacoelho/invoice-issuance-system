@@ -5,6 +5,7 @@ import br.com.viniciusacoelho.invoice_issuance_system.dto.response.InvoiceItemRe
 import br.com.viniciusacoelho.invoice_issuance_system.model.Invoice;
 import br.com.viniciusacoelho.invoice_issuance_system.model.InvoiceItem;
 import br.com.viniciusacoelho.invoice_issuance_system.model.Product;
+
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -19,7 +20,6 @@ public class InvoiceItemMapper {
                 .product(product)
                 .productQuantity(invoiceItemRequestDto.productQuantity())
                 .createdAt(LocalDateTime.now())
-                .updatedAt(LocalDateTime.now())
                 .build();
     }
 
